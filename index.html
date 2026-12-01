@@ -1733,3 +1733,70 @@
             <li><a href="https://clase.felacuadra.com/" target="_blank" rel="noopener">Masterclass gratuita</a></li>
             <li><a href="https://felacuadra.com/" target="_blank" rel="noopener">Inicio · felacuadra.com</a></li>
           </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Agendá tu llamada</h4>
+          <p class="footer-contact-text">
+            Reservá tu llamada gratuita de 30 minutos para ver si podemos trabajar juntas en la consultoría 1:1.
+          </p>
+          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="footer-wa-link">
+            Agendar en Calendly →
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Fe Lacuadra · Founder @fela__co · Todos los derechos reservados</span>
+        <span>Colonia del Sacramento, Uruguay · 100% online</span>
+      </div>
+
+      <div class="footer-credit-wrap">
+        <a href="https://felacuadra.com" target="_blank" rel="noopener" class="fela-credit-pill">
+          <span class="fela-credit-heart" aria-hidden="true">♥</span>
+          <span>Diseño &amp; Desarrollo Web por <strong class="fela-credit-brand">FeLa &amp; Co.</strong></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Envío de consulta previa a WhatsApp
+    function enviarWhatsApp(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const ig = document.getElementById('ig').value.trim();
+      const objetivo = document.getElementById('objetivo').value.trim();
+
+      const telefonoFe = '59891928528';
+      const mensaje = `Hola Fe! CRECER — Quiero hacerte una consulta previa sobre la consultoría 1:1 (y agendar mi llamada gratuita de 30 min).%0A%0A*Nombre:* ${encodeURIComponent(nombre)}%0A*Proyecto / IG:* ${encodeURIComponent(ig)}%0A*Sobre mi marca:* ${encodeURIComponent(objetivo)}`;
+
+      window.open(`https://wa.me/${telefonoFe}?text=${mensaje}`, '_blank');
+    }
+
+    // Revelado suave al hacer scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealEls.forEach(el => observer.observe(el));
+    });
+  </script>
+
+</body>
+</html>
