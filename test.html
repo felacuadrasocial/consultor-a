@@ -83,9 +83,9 @@
   }
 
   main.test-shell {
-    max-width: 760px;
+    max-width: 780px;
     width: 100%;
-    margin: 44px auto 72px;
+    margin: 40px auto 72px;
     padding: 0 24px;
     flex: 1;
   }
@@ -295,12 +295,12 @@
     border: 1.5px solid rgba(84, 48, 28, 0.2);
     border-radius: 18px;
     padding: 24px;
-    margin: 20px 0 28px;
+    margin: 20px 0;
   }
 
   .result-box h3 {
-    font-size: 26px;
-    margin-bottom: 10px;
+    font-size: 25px;
+    margin-bottom: 8px;
   }
 
   .result-box p {
@@ -310,6 +310,23 @@
 
   .result-box p:last-child {
     margin-bottom: 0;
+  }
+
+  .blindspot-box {
+    background-color: var(--rosa-claro);
+    border: 1.5px solid var(--marron);
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-bottom: 28px;
+  }
+
+  .blindspot-box h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+  }
+
+  .blindspot-box p {
+    font-size: 15.5px;
   }
 
   .cta-group {
@@ -353,15 +370,15 @@
   <main class="test-shell">
     <!-- PANTALLA 1: INICIO -->
     <section id="screen-intro" class="test-card">
-      <span class="kicker">Diagnóstico exprés · 2 minutos</span>
-      <h1>¿Qué tan lista está tu marca para vender desde tu <em>propia firma</em>?</h1>
+      <span class="kicker">Diagnóstico de profundidad · 2 minutos</span>
+      <h1>Descubrí qué está frenando tus ventas orgánicas (incluso lo que <em>todavía no ves</em>)</h1>
       <p class="lead">
-        Respondé 6 preguntas directas y mirá dónde estás parada hoy con tu marca, tu comunicación y tus contenidos orgánicos.
+        Muchas veces el freno no está en trabajar más ni en publicar más: está en puntos ciegos como no tener un hilo conductor o no haber construido una firma propia. Respondé 7 preguntas y mirá tu radiografía real.
       </p>
       <div class="meta-pills">
-        <span class="pill">6 preguntas</span>
-        <span class="pill">Sin email obligatorio</span>
-        <span class="pill">Devolución al instante</span>
+        <span class="pill">7 preguntas</span>
+        <span class="pill">Puntos ciegos</span>
+        <span class="pill">Devolución inmediata</span>
       </div>
       <button type="button" class="btn" id="btn-start">Empezar diagnóstico →</button>
     </section>
@@ -370,15 +387,15 @@
     <section id="screen-quiz" class="test-card hidden">
       <div class="progress-wrap">
         <div class="progress-top">
-          <span id="q-counter">Pregunta 1 de 6</span>
-          <span id="q-percent">17%</span>
+          <span id="q-counter">Pregunta 1 de 7</span>
+          <span id="q-percent">14%</span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill" id="progress-fill"></div>
         </div>
       </div>
 
-      <span class="kicker" id="q-area">Firma &amp; posicionamiento</span>
+      <span class="kicker" id="q-area">Hilo conductor</span>
       <h2 id="q-text">Cargando pregunta...</h2>
 
       <div class="options-list" id="q-options"></div>
@@ -391,13 +408,18 @@
 
     <!-- PANTALLA 3: RESULTADO -->
     <section id="screen-result" class="test-card hidden">
-      <span class="kicker">Tu diagnóstico</span>
-      <span class="result-badge" id="res-badge">Perfil</span>
+      <span class="kicker">Tu radiografía de marca</span>
+      <span class="result-badge" id="res-badge">Diagnóstico</span>
       <h2 id="res-title">Resultado</h2>
       <p class="lead" id="res-summary"></p>
 
+      <div class="blindspot-box">
+        <h3>El punto ciego que suele pasar desapercibido</h3>
+        <p id="res-blindspot"></p>
+      </div>
+
       <div class="result-box">
-        <h3>Qué necesitás ajustar primero</h3>
+        <h3>Qué cambia cuando lo ordenás</h3>
         <p id="res-action"></p>
         <p id="res-organic"></p>
       </div>
@@ -406,7 +428,7 @@
         <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">
           Agendar llamada gratuita de 30 min →
         </a>
-        <a href="https://wa.me/59891928528?text=Hola%20Fe!%20CRECER%20%E2%80%94%20Hice%20el%20diagn%C3%B3stico%20en%20tu%20web%20y%20quiero%20charlar%20sobre%20mi%20marca." target="_blank" rel="noopener" class="btn-outline">
+        <a href="https://wa.me/59891928528?text=Hola%20Fe!%20CRECER%20%E2%80%94%20Hice%20el%20diagn%C3%B3stico%20de%20profundidad%20y%20quiero%20que%20miremos%20mi%20marca." target="_blank" rel="noopener" class="btn-outline">
           Escribir CRECER por WhatsApp
         </a>
       </div>
@@ -426,82 +448,94 @@
   <script>
     const QUESTIONS = [
       {
-        area: "Firma & mirada propia",
-        text: "Cuando alguien entra a tu perfil o escucha cómo hablás de tu trabajo, ¿qué pasa primero?",
+        area: "Hilo conductor",
+        text: "Si alguien mira 5 publicaciones o historias tuyas seguidas, ¿siente que forman parte de una misma historia o de momentos sueltos?",
         options: [
-          { label: "Siente una mirada clara y propia que me distingue de otras opciones del rubro", profile: "firma" },
-          { label: "Ve que sé mucho, pero mi postura o mi firma no termina de quedar marcada", profile: "base" },
-          { label: "Publico cosas sueltas según el día y todavía no tengo un hilo claro", profile: "sueltas" }
+          { label: "Siente una historia con continuidad: cada pieza suma a una misma mirada", profile: "firma" },
+          { label: "A veces se conectan, pero otras veces cambio de tema o de tono sin un hilo claro", profile: "hilo" },
+          { label: "Cada post o historia nace de lo que se me ocurre ese día, sin unión entre sí", profile: "hilo" }
         ]
       },
       {
-        area: "Universo de marca",
-        text: "¿Cómo se siente la coherencia entre lo que decís, cómo se ve tu marca y lo que vendés?",
+        area: "Firma propia",
+        text: "Si taparas tu nombre o tu foto en lo que escribís o mostrás, ¿se reconocería tu forma particular de mirar el problema?",
         options: [
-          { label: "Bastante alineada, aunque siento que puede elevarse para respaldar mejor mis precios", profile: "firma" },
-          { label: "A veces se ve bien, pero cada pieza parece de un momento distinto", profile: "base" },
-          { label: "Siento que improviso demasiado y falta dirección creativa de fondo", profile: "sueltas" }
+          { label: "Sí, tengo una postura y una forma de decirlo que ya se asocia a mí", profile: "firma" },
+          { label: "En parte, pero muchas veces explico lo mismo que dicen otras cuentas del rubro", profile: "firma_oculta" },
+          { label: "Todavía no me detuve a definir qué hace única mi mirada frente al resto", profile: "firma_oculta" }
         ]
       },
       {
-        area: "Contenidos orgánicos",
-        text: "¿Qué pasa hoy cuando publicás contenido orgánico para tus servicios?",
+        area: "Tracción vs. aprobación",
+        text: "¿Qué es lo que más pasa hoy cuando compartís contenido en orgánico?",
         options: [
-          { label: "Genera conversaciones reales y consultas alineadas con lo que ofrezco", profile: "firma" },
-          { label: "Hay interacción o me dicen que está lindo, pero no siempre se traduce en ventas", profile: "base" },
-          { label: "Me cuesta sostenerlo o siento que publico sin que conecte con la compra", profile: "sueltas" }
+          { label: "Llegan personas que entienden mi enfoque y quieren trabajar o consultar", profile: "firma" },
+          { label: "Hay likes o comentarios lindos, pero pocas consultas reales o alineadas", profile: "hilo" },
+          { label: "Siento mucho esfuerzo para poca respuesta o consultas que no terminan cerrando", profile: "firma_oculta" }
         ]
       },
       {
-        area: "Propuesta & claridad",
-        text: "¿Qué tan claro tiene quien te lee cuál es tu servicio y qué cambio logra con vos?",
+        area: "Coherencia de marca",
+        text: "¿Qué tan alineados están tu estética/universo, tu forma de hablar y el valor de lo que cobrás?",
         options: [
-          { label: "Lo tiene claro y entiende el valor de trabajar conmigo", profile: "firma" },
-          { label: "Entiende lo que hago, pero a veces le cuesta ver el paso lógico para contratarme", profile: "base" },
-          { label: "Todavía no lo ordené bien o explico demasiadas cosas distintas", profile: "sueltas" }
+          { label: "Están bastante alineados, aunque quiero darle todavía más fuerza estratégica", profile: "firma" },
+          { label: "Mi servicio vale más de lo que hoy proyecta mi comunicación o mi presencia", profile: "firma_oculta" },
+          { label: "Siento que cada cosa va por su lado: lo visual, los textos y la venta", profile: "hilo" }
         ]
       },
       {
-        area: "Confianza antes de comprar",
-        text: "Antes de que una persona pida presupuesto o quiera avanzar, ¿qué suele pasar?",
+        area: "Camino de decisión",
+        text: "Cuando alguien conecta con lo que decís, ¿qué tan claro tiene cómo avanzar contigo?",
         options: [
-          { label: "Ya llega con confianza en mi criterio y en mi forma de trabajar", profile: "firma" },
-          { label: "Necesita varias vueltas o charlas para terminar de confiar", profile: "base" },
-          { label: "Casi no llegan consultas calificadas desde lo que publico", profile: "sueltas" }
+          { label: "Tiene un camino natural y claro para acercarse o agendar", profile: "firma" },
+          { label: "A veces queda en 'qué lindo lo que hacés' sin dar el paso concreto", profile: "hilo" },
+          { label: "No tengo un recorrido pensado para llevar de la lectura orgánica a la venta", profile: "firma_oculta" }
         ]
       },
       {
-        area: "Próximo paso en tu negocio",
-        text: "¿Qué necesitás resolver en los próximos meses para vender con más calma y respaldo?",
+        area: "Criterio al comunicar",
+        text: "¿Cómo decidís qué publicar o decir en tus canales orgánicos?",
         options: [
-          { label: "Afilar mi firma, mi comunicación orgánica y sostener flujo de ventas", profile: "firma" },
-          { label: "Conectar todos los puntos de mi marca para que las piezas vendan en conjunto", profile: "base" },
-          { label: "Ordenar desde la base: firma, propuesta y sistema de contenidos orgánicos", profile: "sueltas" }
+          { label: "Desde un criterio estratégico conectado con mi marca y mi propuesta", profile: "firma" },
+          { label: "Según tendencias, inspiración del momento o lo que creo que 'hay que subir'", profile: "hilo" },
+          { label: "Cuando tengo tiempo o ganas, sin una lógica que respalde el negocio", profile: "hilo" }
+        ]
+      },
+      {
+        area: "Mirada sobre tu negocio",
+        text: "Si fueras clienta entrando hoy a tu marca por primera vez, ¿qué te faltaría sentir para confiar?",
+        options: [
+          { label: "Casi nada: ya se percibe claridad, aunque quiero afinar y escalar", profile: "firma" },
+          { label: "Ver cómo se conecta lo que digo con el acompañamiento o servicio real", profile: "hilo" },
+          { label: "Sentir una identidad con firma propia, criterio y rumbo definido", profile: "firma_oculta" }
         ]
       }
     ];
 
     const PROFILES = {
-      sueltas: {
-        badge: "Perfil · Piezas sueltas",
-        title: "Tenés ganas y oficio, pero tu marca hoy funciona con <em>piezas sueltas</em>",
-        summary: "Cuando publicás sin una firma definida ni un recorrido conectado, el esfuerzo se reparte y los contenidos orgánicos no construyen tracción comercial.",
-        action: "Tu prioridad número uno es definir tu firma, tu visión del mundo y ordenar qué vendés para dejar de comunicar como una opción más.",
-        organic: "En orgánico, no necesitás publicar más: necesitás que cada pieza tenga intención estratégica y lleve a la persona a dar un paso claro."
+      hilo: {
+        badge: "Diagnóstico · Falta de hilo conductor",
+        title: "Tenés contenido y movimiento, pero te falta un <em>hilo conductor</em> que una la historia",
+        summary: "Cuando las piezas no están hiladas entre sí, quien te lee puede disfrutar un post suelto, pero no construye una imagen acumulada de tu autoridad ni de tu propuesta.",
+        blindspot: "Muchas veces creés que el problema es 'no publicar con suficiente frecuencia' o 'no encontrar el formato ideal', cuando en realidad falta el hilo que conecte tu mirada, tu servicio y la decisión de compra.",
+        action: "Al construir un hilo conductor, cada pieza deja de empezar de cero y empieza a sumar a una misma conversación que prepara el terreno para vender.",
+        organic: "Tu contenido orgánico gana peso cuando cada publicación cumple un rol claro dentro de un sistema, no cuando depende del ánimo del día."
       },
-      base: {
-        badge: "Perfil · Buena base, falta firma",
-        title: "Tenés buena base, pero falta <em>conectar los puntos</em> para vender mejor",
-        summary: "Ya sabés lo que hacés y tenés algo construido, pero tu universo de marca y tus contenidos orgánicos no terminan de unir la confianza con la venta.",
-        action: "Necesitás dirección creativa y criterio estratégico para alinear cómo se ve, cómo habla y cómo convierte tu marca en cada punto de contacto.",
-        organic: "Tu contenido puede gustar, pero al afinar la firma y el camino de compra empezás a atraer personas que confían antes de hablar."
+      firma_oculta: {
+        badge: "Diagnóstico · Firma sin definir",
+        title: "Sabés mucho de tu oficio, pero todavía no tenés una <em>firma propia</em> que te diferencie",
+        summary: "Cuando no hay una firma clara, tu marca compite por comparación: quien entra ve conocimiento, pero no distingue qué hace única tu mirada frente a otras opciones similares.",
+        blindspot: "Es habitual pensar que vender en orgánico depende de tener más alcance o más seguidores, cuando lo que frena la conversión es no haber bajado a tierra tu firma, tu criterio y el valor real de tu propuesta.",
+        action: "Definir tu firma ordena cómo te posicionás, eleva la percepción de valor y hace que quienes conectan contigo lo hagan por lo que sos y no solo por el precio.",
+        organic: "Con una firma clara, los contenidos orgánicos filtran mejor: atraen a personas más alineadas y reducen la fricción antes de vender."
       },
       firma: {
-        badge: "Perfil · Lista para afilar y escalar",
-        title: "Ya tenés recorrido: ahora toca <em>afilar tu firma</em> y sostener el orgánico",
-        summary: "Contás con base y criterio; el salto está en darle todavía más intención estratégica a tu comunicación para vender tus servicios desde tu propia firma con consistencia.",
-        action: "Es momento de pulir tu posicionamiento, elevar el nivel de tus piezas y armar una hoja de ruta clara para sostener ventas en orgánico.",
-        organic: "Con una firma nítida, tus contenidos orgánicos actúan como respaldo real de autoridad y facilitan decisiones de compra de mayor valor."
+        badge: "Diagnóstico · Base con firma por afilar",
+        title: "Ya tenés base y criterio: el salto está en <em>afilar tu firma</em> y darle más intención a la venta",
+        summary: "No partís desde cero: tenés experiencia y una base real, pero todavía podés afinar cómo conectás tu firma, tu universo de marca y tus contenidos orgánicos para vender con más fuerza.",
+        blindspot: "Cuando ya hay algo funcionando, el punto ciego suele ser conformarse con 'ir tirando' o publicar de forma intuitiva, en vez de estructurar una dirección creativa y estratégica que multiplique resultados.",
+        action: "Afirmar tu dirección creativa y comercial permite sostener ventas orgánicas más estables, con piezas mejor pensadas y mayor claridad en cada paso.",
+        organic: "En este punto, el contenido orgánico deja de ser solo presencia y se convierte en una herramienta concreta de autoridad y flujo de caja."
       }
     };
 
@@ -533,7 +567,7 @@
       qText.textContent = q.text;
       qOptions.innerHTML = "";
 
-      q.options.forEach((opt, idx) => {
+      q.options.forEach((opt) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-btn" + (answers[currentIdx] === opt.profile ? " selected" : "");
@@ -554,14 +588,15 @@
     }
 
     function showResult() {
-      const counts = { sueltas: 0, base: 0, firma: 0 };
+      const counts = { hilo: 0, firma_oculta: 0, firma: 0 };
       answers.forEach(p => { if (p) counts[p]++; });
 
-      // Desempate priorizando profundidad de trabajo necesaria
-      let winner = "base";
-      if (counts.sueltas >= counts.base && counts.sueltas >= counts.firma) {
-        winner = "sueltas";
-      } else if (counts.firma > counts.base && counts.firma > counts.sueltas) {
+      let winner = "firma_oculta";
+      if (counts.hilo >= counts.firma_oculta && counts.hilo >= counts.firma) {
+        winner = "hilo";
+      } else if (counts.firma_oculta >= counts.hilo && counts.firma_oculta >= counts.firma) {
+        winner = "firma_oculta";
+      } else {
         winner = "firma";
       }
 
@@ -569,6 +604,7 @@
       document.getElementById("res-badge").textContent = data.badge;
       document.getElementById("res-title").innerHTML = data.title;
       document.getElementById("res-summary").textContent = data.summary;
+      document.getElementById("res-blindspot").textContent = data.blindspot;
       document.getElementById("res-action").textContent = data.action;
       document.getElementById("res-organic").textContent = data.organic;
 
