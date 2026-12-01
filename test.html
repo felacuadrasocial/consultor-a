@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Marca y Firma · Fe Lacuadra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --magenta: #BA4D99;
+    --rosa-claro: #FFE4F7;
+    --crema: #FAF5ED;
+    --marron: #54301C;
+    --azul: #88ADC8;
+    --oliva: #B5B954;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--crema);
+    color: var(--marron);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header.nav {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(84, 48, 28, 0.14);
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--marron);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+
+  .logo em {
+    color: var(--magenta);
+    font-style: italic;
+  }
+
+  .nav-back {
+    text-decoration: none;
+    color: var(--marron);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 9px 18px;
+    border: 1.5px solid var(--marron);
+    border-radius: 999px;
+    transition: all 0.2s ease;
+  }
+
+  .nav-back:hover {
+    background-color: var(--marron);
+    color: var(--crema);
+  }
+
+  main.test-shell {
+    max-width: 760px;
+    width: 100%;
+    margin: 44px auto 72px;
+    padding: 0 24px;
+    flex: 1;
+  }
+
+  .test-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--marron);
+    border-radius: 24px;
+    padding: 44px 40px;
+    box-shadow: 12px 12px 0px var(--marron);
+  }
+
+  .kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 14px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: normal;
+    line-height: 1.06;
+  }
+
+  h1 {
+    font-size: clamp(40px, 5.4vw, 62px);
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: clamp(32px, 4.2vw, 46px);
+    margin-bottom: 24px;
+  }
+
+  em {
+    color: var(--magenta);
+    font-style: italic;
+  }
+
+  p.lead {
+    font-size: 17.5px;
+    opacity: 0.92;
+    margin-bottom: 24px;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .pill {
+    background-color: var(--crema);
+    border: 1px solid rgba(84, 48, 28, 0.22);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--magenta);
+    color: var(--crema);
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .btn:hover {
+    background-color: var(--marron);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: var(--marron);
+    border: 1.5px solid var(--marron);
+    text-decoration: none;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--marron);
+    color: var(--crema);
+  }
+
+  /* Progreso */
+  .progress-wrap {
+    margin-bottom: 26px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+  .progress-bar {
+    height: 6px;
+    width: 100%;
+    background-color: rgba(84, 48, 28, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--magenta);
+    transition: width 0.35s ease;
+  }
+
+  /* Opciones de respuesta */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background-color: var(--crema);
+    color: var(--marron);
+    border: 1.5px solid rgba(84, 48, 28, 0.24);
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .option-btn:hover {
+    border-color: var(--magenta);
+    background-color: var(--rosa-claro);
+    transform: translateX(3px);
+  }
+
+  .option-btn.selected {
+    background-color: var(--marron);
+    color: var(--crema);
+    border-color: var(--marron);
+  }
+
+  .step-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Resultado */
+  .result-badge {
+    display: inline-block;
+    background-color: var(--oliva);
+    color: var(--marron);
+    border: 1px solid var(--marron);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .result-box {
+    background-color: var(--crema);
+    border: 1.5px solid rgba(84, 48, 28, 0.2);
+    border-radius: 18px;
+    padding: 24px;
+    margin: 20px 0 28px;
+  }
+
+  .result-box h3 {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .result-box p {
+    font-size: 15.5px;
+    margin-bottom: 12px;
+  }
+
+  .result-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  footer.mini-footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    opacity: 0.78;
+    border-top: 1px solid rgba(84, 48, 28, 0.12);
+  }
+
+  @media (max-width: 640px) {
+    .test-card {
+      padding: 30px 22px;
+      box-shadow: 7px 7px 0px var(--marron);
+    }
+    .step-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header class="nav">
+    <a href="https://felacuadra.com" class="logo">Fe <em>Lacuadra</em></a>
+    <a href="https://felacuadra.com" class="nav-back">Ir a la web →</a>
+  </header>
+
+  <main class="test-shell">
+    <!-- PANTALLA 1: INICIO -->
+    <section id="screen-intro" class="test-card">
+      <span class="kicker">Diagnóstico exprés · 2 minutos</span>
+      <h1>¿Qué tan lista está tu marca para vender desde tu <em>propia firma</em>?</h1>
+      <p class="lead">
+        Respondé 6 preguntas directas y mirá dónde estás parada hoy con tu marca, tu comunicación y tus contenidos orgánicos.
+      </p>
+      <div class="meta-pills">
+        <span class="pill">6 preguntas</span>
+        <span class="pill">Sin email obligatorio</span>
+        <span class="pill">Devolución al instante</span>
+      </div>
+      <button type="button" class="btn" id="btn-start">Empezar diagnóstico →</button>
+    </section>
+
+    <!-- PANTALLA 2: PREGUNTAS -->
+    <section id="screen-quiz" class="test-card hidden">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="q-counter">Pregunta 1 de 6</span>
+          <span id="q-percent">17%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <span class="kicker" id="q-area">Firma &amp; posicionamiento</span>
+      <h2 id="q-text">Cargando pregunta...</h2>
+
+      <div class="options-list" id="q-options"></div>
+
+      <div class="step-actions">
+        <button type="button" class="btn-outline" id="btn-prev">← Anterior</button>
+        <button type="button" class="btn" id="btn-next" disabled>Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RESULTADO -->
+    <section id="screen-result" class="test-card hidden">
+      <span class="kicker">Tu diagnóstico</span>
+      <span class="result-badge" id="res-badge">Perfil</span>
+      <h2 id="res-title">Resultado</h2>
+      <p class="lead" id="res-summary"></p>
+
+      <div class="result-box">
+        <h3>Qué necesitás ajustar primero</h3>
+        <p id="res-action"></p>
+        <p id="res-organic"></p>
+      </div>
+
+      <div class="cta-group">
+        <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">
+          Agendar llamada gratuita de 30 min →
+        </a>
+        <a href="https://wa.me/59891928528?text=Hola%20Fe!%20CRECER%20%E2%80%94%20Hice%20el%20diagn%C3%B3stico%20en%20tu%20web%20y%20quiero%20charlar%20sobre%20mi%20marca." target="_blank" rel="noopener" class="btn-outline">
+          Escribir CRECER por WhatsApp
+        </a>
+      </div>
+
+      <div style="margin-top: 22px;">
+        <button type="button" id="btn-restart" style="background:none;border:none;color:var(--marron);text-decoration:underline;cursor:pointer;font-size:13.5px;opacity:0.8;">
+          Volver a hacer el test
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mini-footer">
+    Fe Lacuadra · +7 años haciéndolo · Founder @fela__co
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      {
+        area: "Firma & mirada propia",
+        text: "Cuando alguien entra a tu perfil o escucha cómo hablás de tu trabajo, ¿qué pasa primero?",
+        options: [
+          { label: "Siente una mirada clara y propia que me distingue de otras opciones del rubro", profile: "firma" },
+          { label: "Ve que sé mucho, pero mi postura o mi firma no termina de quedar marcada", profile: "base" },
+          { label: "Publico cosas sueltas según el día y todavía no tengo un hilo claro", profile: "sueltas" }
+        ]
+      },
+      {
+        area: "Universo de marca",
+        text: "¿Cómo se siente la coherencia entre lo que decís, cómo se ve tu marca y lo que vendés?",
+        options: [
+          { label: "Bastante alineada, aunque siento que puede elevarse para respaldar mejor mis precios", profile: "firma" },
+          { label: "A veces se ve bien, pero cada pieza parece de un momento distinto", profile: "base" },
+          { label: "Siento que improviso demasiado y falta dirección creativa de fondo", profile: "sueltas" }
+        ]
+      },
+      {
+        area: "Contenidos orgánicos",
+        text: "¿Qué pasa hoy cuando publicás contenido orgánico para tus servicios?",
+        options: [
+          { label: "Genera conversaciones reales y consultas alineadas con lo que ofrezco", profile: "firma" },
+          { label: "Hay interacción o me dicen que está lindo, pero no siempre se traduce en ventas", profile: "base" },
+          { label: "Me cuesta sostenerlo o siento que publico sin que conecte con la compra", profile: "sueltas" }
+        ]
+      },
+      {
+        area: "Propuesta & claridad",
+        text: "¿Qué tan claro tiene quien te lee cuál es tu servicio y qué cambio logra con vos?",
+        options: [
+          { label: "Lo tiene claro y entiende el valor de trabajar conmigo", profile: "firma" },
+          { label: "Entiende lo que hago, pero a veces le cuesta ver el paso lógico para contratarme", profile: "base" },
+          { label: "Todavía no lo ordené bien o explico demasiadas cosas distintas", profile: "sueltas" }
+        ]
+      },
+      {
+        area: "Confianza antes de comprar",
+        text: "Antes de que una persona pida presupuesto o quiera avanzar, ¿qué suele pasar?",
+        options: [
+          { label: "Ya llega con confianza en mi criterio y en mi forma de trabajar", profile: "firma" },
+          { label: "Necesita varias vueltas o charlas para terminar de confiar", profile: "base" },
+          { label: "Casi no llegan consultas calificadas desde lo que publico", profile: "sueltas" }
+        ]
+      },
+      {
+        area: "Próximo paso en tu negocio",
+        text: "¿Qué necesitás resolver en los próximos meses para vender con más calma y respaldo?",
+        options: [
+          { label: "Afilar mi firma, mi comunicación orgánica y sostener flujo de ventas", profile: "firma" },
+          { label: "Conectar todos los puntos de mi marca para que las piezas vendan en conjunto", profile: "base" },
+          { label: "Ordenar desde la base: firma, propuesta y sistema de contenidos orgánicos", profile: "sueltas" }
+        ]
+      }
+    ];
+
+    const PROFILES = {
+      sueltas: {
+        badge: "Perfil · Piezas sueltas",
+        title: "Tenés ganas y oficio, pero tu marca hoy funciona con <em>piezas sueltas</em>",
+        summary: "Cuando publicás sin una firma definida ni un recorrido conectado, el esfuerzo se reparte y los contenidos orgánicos no construyen tracción comercial.",
+        action: "Tu prioridad número uno es definir tu firma, tu visión del mundo y ordenar qué vendés para dejar de comunicar como una opción más.",
+        organic: "En orgánico, no necesitás publicar más: necesitás que cada pieza tenga intención estratégica y lleve a la persona a dar un paso claro."
+      },
+      base: {
+        badge: "Perfil · Buena base, falta firma",
+        title: "Tenés buena base, pero falta <em>conectar los puntos</em> para vender mejor",
+        summary: "Ya sabés lo que hacés y tenés algo construido, pero tu universo de marca y tus contenidos orgánicos no terminan de unir la confianza con la venta.",
+        action: "Necesitás dirección creativa y criterio estratégico para alinear cómo se ve, cómo habla y cómo convierte tu marca en cada punto de contacto.",
+        organic: "Tu contenido puede gustar, pero al afinar la firma y el camino de compra empezás a atraer personas que confían antes de hablar."
+      },
+      firma: {
+        badge: "Perfil · Lista para afilar y escalar",
+        title: "Ya tenés recorrido: ahora toca <em>afilar tu firma</em> y sostener el orgánico",
+        summary: "Contás con base y criterio; el salto está en darle todavía más intención estratégica a tu comunicación para vender tus servicios desde tu propia firma con consistencia.",
+        action: "Es momento de pulir tu posicionamiento, elevar el nivel de tus piezas y armar una hoja de ruta clara para sostener ventas en orgánico.",
+        organic: "Con una firma nítida, tus contenidos orgánicos actúan como respaldo real de autoridad y facilitan decisiones de compra de mayor valor."
+      }
+    };
+
+    let currentIdx = 0;
+    const answers = new Array(QUESTIONS.length).fill(null);
+
+    const introEl = document.getElementById("screen-intro");
+    const quizEl = document.getElementById("screen-quiz");
+    const resultEl = document.getElementById("screen-result");
+
+    const qCounter = document.getElementById("q-counter");
+    const qPercent = document.getElementById("q-percent");
+    const progressFill = document.getElementById("progress-fill");
+    const qArea = document.getElementById("q-area");
+    const qText = document.getElementById("q-text");
+    const qOptions = document.getElementById("q-options");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const total = QUESTIONS.length;
+      const pct = Math.round(((currentIdx + 1) / total) * 100);
+
+      qCounter.textContent = `Pregunta ${currentIdx + 1} de ${total}`;
+      qPercent.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+      qArea.textContent = q.area;
+      qText.textContent = q.text;
+      qOptions.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (answers[currentIdx] === opt.profile ? " selected" : "");
+        btn.textContent = opt.label;
+        btn.addEventListener("click", () => {
+          answers[currentIdx] = opt.profile;
+          Array.from(qOptions.children).forEach(c => c.classList.remove("selected"));
+          btn.classList.add("selected");
+          btnNext.disabled = false;
+        });
+        qOptions.appendChild(btn);
+      });
+
+      btnPrev.disabled = currentIdx === 0;
+      btnPrev.style.opacity = currentIdx === 0 ? "0.45" : "1";
+      btnNext.disabled = !answers[currentIdx];
+      btnNext.textContent = currentIdx === total - 1 ? "Ver mi diagnóstico →" : "Siguiente →";
+    }
+
+    function showResult() {
+      const counts = { sueltas: 0, base: 0, firma: 0 };
+      answers.forEach(p => { if (p) counts[p]++; });
+
+      // Desempate priorizando profundidad de trabajo necesaria
+      let winner = "base";
+      if (counts.sueltas >= counts.base && counts.sueltas >= counts.firma) {
+        winner = "sueltas";
+      } else if (counts.firma > counts.base && counts.firma > counts.sueltas) {
+        winner = "firma";
+      }
+
+      const data = PROFILES[winner];
+      document.getElementById("res-badge").textContent = data.badge;
+      document.getElementById("res-title").innerHTML = data.title;
+      document.getElementById("res-summary").textContent = data.summary;
+      document.getElementById("res-action").textContent = data.action;
+      document.getElementById("res-organic").textContent = data.organic;
+
+      quizEl.classList.add("hidden");
+      resultEl.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      introEl.classList.add("hidden");
+      quizEl.classList.remove("hidden");
+      currentIdx = 0;
+      renderQuestion();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (!answers[currentIdx]) return;
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      for (let i = 0; i < answers.length; i++) answers[i] = null;
+      currentIdx = 0;
+      resultEl.classList.add("hidden");
+      introEl.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
