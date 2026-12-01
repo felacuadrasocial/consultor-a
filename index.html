@@ -35,6 +35,7 @@
     font-family: var(--sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   /* Navegación */
@@ -46,6 +47,7 @@
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid rgba(84, 48, 28, 0.14);
+    animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .logo {
@@ -54,6 +56,11 @@
     color: var(--marron);
     text-decoration: none;
     letter-spacing: -0.3px;
+    transition: opacity 0.25s ease;
+  }
+
+  .logo:hover {
+    opacity: 0.8;
   }
 
   .logo em {
@@ -67,7 +74,7 @@
     gap: 28px;
   }
 
-  .nav-links a {
+  .nav-links a:not(.nav-cta) {
     text-decoration: none;
     color: var(--marron);
     font-size: 13px;
@@ -75,25 +82,51 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     opacity: 0.85;
+    position: relative;
+    padding-bottom: 4px;
     transition: opacity 0.2s, color 0.2s;
   }
 
-  .nav-links a:hover {
+  .nav-links a:not(.nav-cta)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--magenta);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-links a:not(.nav-cta):hover {
     opacity: 1;
     color: var(--magenta);
   }
 
+  .nav-links a:not(.nav-cta):hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
   .nav-links .nav-cta {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     background-color: var(--marron);
     color: var(--crema);
     padding: 11px 22px;
     border-radius: 999px;
-    opacity: 1;
+    transition: background-color 0.25s ease, transform 0.25s ease;
   }
 
   .nav-links .nav-cta:hover {
     background-color: var(--magenta);
     color: var(--crema);
+    transform: translateY(-2px);
   }
 
   /* Contenedores generales */
@@ -166,9 +199,21 @@
     background-color: rgba(255, 255, 255, 0.55);
   }
 
-  /* Botones con alto contraste */
-  .btn {
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--magenta);
     display: inline-block;
+    animation: pulseDot 2.2s infinite ease-in-out;
+  }
+
+  /* Botones con alto contraste y flecha animada */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     background-color: var(--magenta);
     color: var(--crema);
     text-decoration: none;
@@ -179,14 +224,24 @@
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
     border: none;
     cursor: pointer;
   }
 
   .btn:hover {
     background-color: var(--marron);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(84, 48, 28, 0.18);
+  }
+
+  .btn .arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+
+  .btn:hover .arrow {
+    transform: translateX(5px);
   }
 
   .btn-outline {
@@ -201,22 +256,34 @@
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    transition: all 0.2s ease;
+    transition: all 0.25s ease;
   }
 
   .btn-outline:hover {
     background-color: var(--marron);
     color: var(--crema);
+    transform: translateY(-2px);
   }
 
-  /* HERO */
+  /* HERO + Entrada inicial */
   .hero {
-    padding: 52px 0 96px;
+    padding: 52px 0 88px;
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     gap: 64px;
     align-items: center;
   }
+
+  .hero-copy > * {
+    opacity: 0;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero-copy > *:nth-child(1) { animation-delay: 0.08s; }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.18s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.28s; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.36s; }
+  .hero-copy > *:nth-child(5) { animation-delay: 0.44s; }
+  .hero-copy > *:nth-child(6) { animation-delay: 0.52s; }
 
   .hero-actions {
     margin-top: 32px;
@@ -224,6 +291,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 18px;
+  }
+
+  .hero-photo {
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
   }
 
   .hero-photo img {
@@ -237,6 +309,70 @@
     margin-left: auto;
     border: 1px solid rgba(84, 48, 28, 0.2);
     box-shadow: 14px 14px 0px var(--marron);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-photo img:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 20px 20px 0px var(--magenta);
+  }
+
+  /* CINTA CONTINUA EDITORIAL (MARQUEE) */
+  .ticker-ribbon {
+    background-color: var(--rosa-claro);
+    color: var(--marron);
+    border-top: 1.5px solid var(--marron);
+    border-bottom: 1.5px solid var(--marron);
+    padding: 15px 0;
+    overflow: hidden;
+    display: flex;
+    user-select: none;
+    position: relative;
+  }
+
+  .ticker-track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 32px;
+    padding-right: 32px;
+    min-width: 100%;
+    animation: marqueeScroll 32s linear infinite;
+  }
+
+  .ticker-ribbon:hover .ticker-track {
+    animation-play-state: paused;
+  }
+
+  .ticker-item {
+    font-family: var(--serif);
+    font-size: 25px;
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+  }
+
+  .ticker-item em {
+    color: var(--magenta);
+    font-style: italic;
+  }
+
+  .ticker-sep {
+    color: var(--magenta);
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  /* Cinta secundaria en oliva antes del footer o entre secciones */
+  .ticker-ribbon.ribbon-oliva {
+    background-color: var(--oliva);
+    border-top: 1.5px solid var(--marron);
+    border-bottom: none;
+  }
+
+  .ticker-ribbon.ribbon-oliva .ticker-track {
+    animation-direction: reverse;
+    animation-duration: 36s;
   }
 
   /* Fondos de sección con carácter */
@@ -287,13 +423,19 @@
   .manifesto-highlight {
     display: inline-block;
     margin-top: 10px;
-    padding: 18px 30px;
-    border: 1px solid rgba(250, 245, 237, 0.3);
+    padding: 20px 32px;
+    border: 1px solid rgba(250, 245, 237, 0.35);
     border-radius: 14px;
     font-family: var(--serif);
     font-size: clamp(24px, 2.4vw, 32px);
     line-height: 1.25;
     color: var(--rosa-claro);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .manifesto-highlight:hover {
+    border-color: var(--oliva);
+    transform: scale(1.015);
   }
 
   /* Grid de 2 columnas */
@@ -317,6 +459,11 @@
     position: relative;
     font-size: 16.5px;
     line-height: 1.55;
+    transition: transform 0.25s ease;
+  }
+
+  .star-list li:hover {
+    transform: translateX(4px);
   }
 
   .star-list li::before {
@@ -326,6 +473,11 @@
     color: var(--magenta);
     font-size: 13px;
     top: 3px;
+    transition: transform 0.3s ease;
+  }
+
+  .star-list li:hover::before {
+    transform: rotate(72deg) scale(1.2);
   }
 
   /* Recorrido de las 5 semanas */
@@ -338,9 +490,16 @@
     display: grid;
     grid-template-columns: 170px 1fr;
     gap: 24px;
-    padding: 32px 0;
+    padding: 32px 14px;
     border-bottom: 1px solid rgba(84, 48, 28, 0.22);
     align-items: baseline;
+    border-radius: 10px;
+    transition: background-color 0.28s ease, padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .week-item:hover {
+    background-color: rgba(255, 228, 247, 0.45);
+    padding-left: 24px;
   }
 
   .week-num {
@@ -380,6 +539,12 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 24px;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 8px 8px 0px var(--marron);
   }
 
   .testimonial-card.solido-azul {
@@ -392,6 +557,10 @@
     background-color: var(--marron);
     color: var(--crema);
     border: 1.5px solid var(--marron);
+  }
+
+  .testimonial-card.solido-marron:hover {
+    box-shadow: 8px 8px 0px var(--oliva);
   }
 
   .testimonial-card.solido-marron .testimonial-quote-mark {
@@ -445,8 +614,13 @@
     color: var(--marron);
     border-radius: 24px;
     padding: 56px 48px;
-    border: 2px solid var(--oliva);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    border: 2px solid var(--marron);
+    box-shadow: 14px 14px 0px var(--marron);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .program-wrapper:hover {
+    transform: translateY(-4px);
   }
 
   .program-header {
@@ -486,6 +660,11 @@
     position: relative;
     font-size: 16.5px;
     line-height: 1.55;
+    transition: transform 0.2s ease;
+  }
+
+  .program-features li:hover {
+    transform: translateX(4px);
   }
 
   .program-features li::before {
@@ -494,6 +673,11 @@
     left: 0;
     color: var(--magenta);
     font-weight: 700;
+    transition: transform 0.2s ease;
+  }
+
+  .program-features li:hover::before {
+    transform: translateX(3px);
   }
 
   .price-box {
@@ -562,6 +746,12 @@
   .step-box {
     border-top: 2px solid var(--marron);
     padding-top: 22px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .step-box:hover {
+    border-top-color: var(--magenta);
+    transform: translateY(-3px);
   }
 
   .step-box span {
@@ -596,6 +786,13 @@
     grid-template-columns: 1.3fr 0.7fr;
     gap: 32px;
     align-items: center;
+    box-shadow: 8px 8px 0px var(--marron);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .clarity-banner:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 12px 12px 0px var(--magenta);
   }
 
   .clarity-banner h3 {
@@ -628,6 +825,12 @@
     object-position: center top;
     border: 1px solid rgba(250, 245, 237, 0.25);
     box-shadow: 12px 12px 0px var(--oliva);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .about-grid img:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 18px 18px 0px var(--rosa-claro);
   }
 
   /* Formulario de postulación */
@@ -638,6 +841,7 @@
     border: 1.5px solid var(--marron);
     border-radius: 24px;
     padding: 52px 44px;
+    box-shadow: 10px 10px 0px var(--marron);
   }
 
   .call-pill-badge {
@@ -691,12 +895,14 @@
     font-family: var(--sans);
     font-size: 15px;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
   }
 
   .form-group input:focus,
   .form-group textarea:focus {
     border-color: var(--magenta);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(186, 77, 153, 0.14);
   }
 
   /* FAQ */
@@ -718,6 +924,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    transition: color 0.2s ease;
+  }
+
+  summary:hover {
+    color: var(--magenta);
   }
 
   summary::-webkit-details-marker {
@@ -729,10 +940,16 @@
     color: var(--magenta);
     font-family: var(--sans);
     font-size: 22px;
+    transition: transform 0.25s ease;
   }
 
   details[open] summary::after {
     content: "−";
+    transform: rotate(180deg);
+  }
+
+  details[open] p {
+    animation: fadeUp 0.35s ease both;
   }
 
   details p {
@@ -747,7 +964,6 @@
     background-color: var(--marron);
     color: var(--crema);
     padding: 72px 24px 36px;
-    margin-top: 40px;
     border-top: 4px solid var(--magenta);
   }
 
@@ -810,6 +1026,7 @@
     background-color: var(--oliva);
     border-color: var(--oliva);
     color: var(--marron);
+    transform: translateY(-2px);
   }
 
   .footer-col h4 {
@@ -832,12 +1049,14 @@
     text-decoration: none;
     font-size: 14.5px;
     opacity: 0.84;
-    transition: opacity 0.2s, color 0.2s;
+    transition: opacity 0.2s, color 0.2s, transform 0.2s;
+    display: inline-block;
   }
 
   .footer-col ul a:hover {
     opacity: 1;
     color: var(--rosa-claro);
+    transform: translateX(3px);
   }
 
   .footer-contact-text {
@@ -858,12 +1077,13 @@
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, transform 0.2s;
   }
 
   .footer-wa-link:hover {
     background-color: var(--oliva);
     color: var(--marron);
+    transform: translateY(-2px);
   }
 
   .footer-bottom {
@@ -901,7 +1121,7 @@
   }
 
   .fela-credit-pill:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
     border-color: var(--magenta);
   }
 
@@ -914,6 +1134,74 @@
   .fela-credit-brand {
     color: var(--magenta);
     font-weight: 700;
+  }
+
+  /* CLASES DE REVELADO AL SCROLL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  /* KEYFRAMES */
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseDot {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.45);
+      opacity: 0.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   @media (max-width: 860px) {
@@ -954,6 +1242,9 @@
       flex-direction: column;
       text-align: center;
     }
+    .ticker-item {
+      font-size: 21px;
+    }
   }
 </style>
 </head>
@@ -974,7 +1265,7 @@
   <!-- HERO (El deseo directo, sin objeciones) -->
   <div class="container">
     <div class="hero">
-      <div>
+      <div class="hero-copy">
         <span class="kicker">Consultoría de Marca 1:1 · 5 Semanas</span>
         <h1>Creá tu <em>propia firma</em> y vendé tus servicios de forma orgánica</h1>
         <p class="lead">
@@ -984,12 +1275,13 @@
           Un proceso profundo de 5 semanas con intención estratégica y dirección creativa mano a mano para que veas avances concretos en tu negocio.
         </p>
         <div class="authority-strip">
+          <span class="pulse-dot" aria-hidden="true"></span>
           <span>+7 años haciéndolo</span>
           <span>·</span>
           <span>Founder @fela__co</span>
         </div>
         <div class="hero-actions">
-          <a href="#postular" class="btn">Agendar llamada gratuita →</a>
+          <a href="#postular" class="btn">Agendar llamada gratuita <span class="arrow">→</span></a>
           <a href="#programa" class="btn-outline">Ver qué incluye</a>
         </div>
       </div>
@@ -999,10 +1291,42 @@
     </div>
   </div>
 
+  <!-- CINTA EDITORIAL CONTINUA (MARQUEE) -->
+  <div class="ticker-ribbon" aria-label="Pilares de la consultoría">
+    <div class="ticker-track">
+      <span class="ticker-item">Tu <em>propia firma</em></span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Ventas en orgánico</span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item"><em>Intención</em> estratégica</span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Dirección creativa 1:1</span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Llamada gratuita de <em>20 min</em></span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Cupos limitados</span>
+      <span class="ticker-sep">★</span>
+    </div>
+    <div class="ticker-track" aria-hidden="true">
+      <span class="ticker-item">Tu <em>propia firma</em></span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Ventas en orgánico</span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item"><em>Intención</em> estratégica</span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Dirección creativa 1:1</span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Llamada gratuita de <em>20 min</em></span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Cupos limitados</span>
+      <span class="ticker-sep">★</span>
+    </div>
+  </div>
+
   <!-- BLOQUE OSCURO: REENCUADRE Y DERRIBO DE OBJECIÓN -->
   <section class="bg-marron">
     <div class="container">
-      <div class="manifesto-box">
+      <div class="manifesto-box reveal">
         <span class="kicker">Lo que nadie te cuenta de vender servicios</span>
         <h2>Con un buen universo de marca atraés; con <em>confianza e influencia</em> cerrás ventas</h2>
         <p>
@@ -1022,14 +1346,14 @@
   <section>
     <div class="container">
       <div class="two-cols">
-        <div>
+        <div class="reveal">
           <span class="kicker">¿Es para vos?</span>
           <h2>Esta consultoría 1:1 es para vos si...</h2>
           <p class="lead" style="margin-top: 16px;">
             Cinco semanas mano a mano para dejar de publicar suelto y empezar a vender con una marca que respalde lo que valés.
           </p>
         </div>
-        <div>
+        <div class="reveal reveal-delay-1">
           <ul class="star-list">
             <li>Sabés muchísimo de lo que hacés y tenés buenos servicios, pero sentís que hoy te ven como una opción más y te cuesta que confíen antes de pasar un presupuesto.</li>
             <li>Subís contenido, te felicitan o te dan likes, pero tus piezas no están conectadas entre sí ni pensadas para convertir en consultas reales.</li>
@@ -1044,41 +1368,41 @@
   <!-- RECORRIDO DE LAS 5 SEMANAS -->
   <section id="recorrido" style="padding-top: 10px;">
     <div class="container">
-      <div style="max-width: 720px;">
+      <div class="reveal" style="max-width: 720px;">
         <span class="kicker">5 semanas juntas</span>
         <h2>Cómo conectamos <em>cada punto de tu marca</em></h2>
       </div>
 
       <div class="weeks-list">
-        <div class="week-item">
+        <div class="week-item reveal">
           <span class="week-num">Semana 01</span>
           <div class="week-content">
             <h3>Tu punto de partida y tu firma</h3>
             <p>Miramos dónde está hoy tu negocio, definimos tu visión del mundo y bajamos a tierra qué te diferencia para que dejes de sonar igual al resto.</p>
           </div>
         </div>
-        <div class="week-item">
+        <div class="week-item reveal">
           <span class="week-num">Semana 02</span>
           <div class="week-content">
             <h3>Universo de marca y dirección creativa</h3>
             <p>Alineamos cómo se ve, cómo habla y qué se siente al entrar a tu marca en cada punto de contacto (redes, web, mensajes y propuestas).</p>
           </div>
         </div>
-        <div class="week-item">
+        <div class="week-item reveal">
           <span class="week-num">Semana 03</span>
           <div class="week-content">
             <h3>Servicios claros y camino de compra</h3>
             <p>Ordenamos tus propuestas, definimos qué ofrecés y armamos el recorrido para que quienes conectan con vos confíen y den el paso de contratarte.</p>
           </div>
         </div>
-        <div class="week-item">
+        <div class="week-item reveal">
           <span class="week-num">Semana 04</span>
           <div class="week-content">
             <h3>Piezas bien craneadas y contenido que convierte</h3>
             <p>Diseñamos tus líneas de contenido con intención estratégica para construir autoridad real en tu nicho, atraer a tu cliente ideal y sostener conversaciones de venta.</p>
           </div>
         </div>
-        <div class="week-item">
+        <div class="week-item reveal">
           <span class="week-num">Semana 05</span>
           <div class="week-content">
             <h3>Sistema de marketing orgánico y flujo de caja</h3>
@@ -1092,14 +1416,14 @@
   <!-- TESTIMONIOS -->
   <section id="testimonios" style="padding-top: 10px;">
     <div class="container">
-      <div style="max-width: 680px;">
+      <div class="reveal" style="max-width: 680px;">
         <span class="kicker">Resultados reales</span>
         <h2>Lo que cuentan quienes ya trabajaron su marca <em>conmigo</em></h2>
       </div>
 
       <div class="testimonials-grid">
         <!-- TESTIMONIO 1 -->
-        <article class="testimonial-card">
+        <article class="testimonial-card reveal">
           <div>
             <span class="testimonial-quote-mark">“</span>
             <p class="testimonial-text">
@@ -1112,7 +1436,7 @@
         </article>
 
         <!-- TESTIMONIO 2 -->
-        <article class="testimonial-card solido-azul">
+        <article class="testimonial-card solido-azul reveal reveal-delay-1">
           <div>
             <span class="testimonial-quote-mark">“</span>
             <p class="testimonial-text">
@@ -1125,7 +1449,7 @@
         </article>
 
         <!-- TESTIMONIO 3 -->
-        <article class="testimonial-card solido-marron">
+        <article class="testimonial-card solido-marron reveal">
           <div>
             <span class="testimonial-quote-mark">“</span>
             <p class="testimonial-text">
@@ -1138,7 +1462,7 @@
         </article>
 
         <!-- TESTIMONIO 4 -->
-        <article class="testimonial-card">
+        <article class="testimonial-card reveal reveal-delay-1">
           <div>
             <span class="testimonial-quote-mark">“</span>
             <p class="testimonial-text">
@@ -1156,7 +1480,7 @@
   <!-- EL PROGRAMA ÚNICO + INVERSIÓN -->
   <section id="programa" class="bg-oliva">
     <div class="container">
-      <div class="program-wrapper">
+      <div class="program-wrapper reveal">
         <div class="program-header">
           <span class="program-badge">Cupos limitados · Proceso 1:1</span>
           <h2>Consultoría de Marca 1:1 · <em>5 Semanas</em></h2>
@@ -1178,7 +1502,7 @@
           <span class="price-amount">USD 1.699</span>
           <span class="price-note">Posibilidad de abonar en 2 cuotas · Transferencia local (Uruguay) o medios internacionales</span>
           <a href="#postular" class="btn">
-            Agendar llamada gratuita de 20 min →
+            Agendar llamada gratuita de 20 min <span class="arrow">→</span>
           </a>
           <div>
             <a href="https://wa.me/59891928528?text=Hola%20Fe!%20CRECER%20%E2%80%94%20Quiero%20agendar%20la%20llamada%20gratuita%20para%20ver%20si%20podemos%20trabajar%20juntas%20en%20la%20consultor%C3%ADa%201%3A1." target="_blank" rel="noopener" class="price-call-link">
@@ -1193,21 +1517,23 @@
   <!-- CÓMO EMPEZAMOS -->
   <section>
     <div class="container">
-      <span class="kicker">¿Lo hacemos posible?</span>
-      <h2>Cómo empezamos a <em>trabajar juntas</em></h2>
+      <div class="reveal">
+        <span class="kicker">¿Lo hacemos posible?</span>
+        <h2>Cómo empezamos a <em>trabajar juntas</em></h2>
+      </div>
 
       <div class="process-steps">
-        <div class="step-box">
+        <div class="step-box reveal">
           <span>Paso 01</span>
           <h4>Llamada gratuita de 20 min</h4>
           <p>Nos encontramos por Google Meet sin compromiso para mirar tu punto de partida, escuchar qué buscás y ver si somos buen equipo para trabajar juntas.</p>
         </div>
-        <div class="step-box">
+        <div class="step-box reveal reveal-delay-1">
           <span>Paso 02</span>
           <h4>Reservás tu lugar</h4>
           <p>Si sentimos que es el momento justo, confirmamos disponibilidad, elegimos el horario fijo de nuestros 5 encuentros semanales y formalizamos tu ingreso.</p>
         </div>
-        <div class="step-box">
+        <div class="step-box reveal reveal-delay-2">
           <span>Paso 03</span>
           <h4>Arrancamos la Semana 1</h4>
           <p>Te envío unas preguntas clave para preparar nuestra primera sesión y empezamos a construir tu firma.</p>
@@ -1215,7 +1541,7 @@
       </div>
 
       <!-- Destacado de Llamada Gratuita -->
-      <div class="clarity-banner">
+      <div class="clarity-banner reveal">
         <div>
           <span class="kicker" style="margin-bottom: 8px;">Sin compromiso · 20 minutos en vivo</span>
           <h3>¿No sabés si este proceso es para vos? <em>Charlemos antes</em></h3>
@@ -1224,7 +1550,7 @@
           </p>
         </div>
         <div class="clarity-banner-action">
-          <a href="#postular" class="btn">Pedir mi llamada →</a>
+          <a href="#postular" class="btn">Pedir mi llamada <span class="arrow">→</span></a>
         </div>
       </div>
     </div>
@@ -1234,8 +1560,8 @@
   <section id="sobre-mi" class="bg-marron">
     <div class="container">
       <div class="about-grid">
-        <img src="foto-sobre-mi.jpg" alt="Fe Lacuadra">
-        <div>
+        <img src="foto-sobre-mi.jpg" alt="Fe Lacuadra" class="reveal">
+        <div class="reveal reveal-delay-1">
           <span class="kicker">+7 años haciéndolo · Founder @fela__co</span>
           <h2>Hola, soy <em>Fe Lacuadra</em></h2>
           <p class="lead" style="margin-bottom: 18px;">
@@ -1255,7 +1581,7 @@
   <!-- FORMULARIO DIRECTO A WHATSAPP -->
   <section id="postular">
     <div class="container">
-      <div class="apply-box">
+      <div class="apply-box reveal">
         <div style="text-align: center;">
           <span class="kicker">CRECER · Llamada de claridad</span>
           <h2>Agendemos tu <em>llamada gratuita</em></h2>
@@ -1281,7 +1607,7 @@
             <textarea id="objetivo" rows="4" required placeholder="Qué hacés, cómo venís comunicando hoy y qué resultados querés ver en estas 5 semanas..."></textarea>
           </div>
           <div class="form-group full" style="margin-top: 8px;">
-            <button type="submit" class="btn" style="width: 100%;">Coordinar llamada gratuita por WhatsApp →</button>
+            <button type="submit" class="btn" style="width: 100%;">Coordinar llamada gratuita por WhatsApp <span class="arrow">→</span></button>
           </div>
         </form>
       </div>
@@ -1291,12 +1617,12 @@
   <!-- PREGUNTAS FRECUENTES -->
   <section style="padding-top: 10px;">
     <div class="container">
-      <div style="text-align: center;">
+      <div class="reveal" style="text-align: center;">
         <span class="kicker">Dudas comunes</span>
         <h2>Preguntas <em>frecuentes</em></h2>
       </div>
 
-      <div class="faq-list">
+      <div class="faq-list reveal">
         <details>
           <summary>¿De qué se trata la llamada gratuita?</summary>
           <p>Es un encuentro de 20 minutos por Google Meet para conocer tu proyecto, escuchar qué estás buscando y mirar juntas si mi consultoría 1:1 es lo que necesitás hoy. No tiene ningún compromiso de compra.</p>
@@ -1316,6 +1642,30 @@
       </div>
     </div>
   </section>
+
+  <!-- CINTA DE CIERRE EN OLIVA -->
+  <div class="ticker-ribbon ribbon-oliva" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Menos ruido, <em>más criterio</em></span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Menos fórmula, <em>más firma</em></span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Consultoría 1:1 · 5 semanas</span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Mandá <em>CRECER</em> o agendá tu llamada</span>
+      <span class="ticker-sep">★</span>
+    </div>
+    <div class="ticker-track">
+      <span class="ticker-item">Menos ruido, <em>más criterio</em></span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Menos fórmula, <em>más firma</em></span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Consultoría 1:1 · 5 semanas</span>
+      <span class="ticker-sep">★</span>
+      <span class="ticker-item">Mandá <em>CRECER</em> o agendá tu llamada</span>
+      <span class="ticker-sep">★</span>
+    </div>
+  </div>
 
   <!-- PIE DE PÁGINA EDITORIAL -->
   <footer class="site-footer">
@@ -1379,6 +1729,7 @@
   </footer>
 
   <script>
+    // Envío a WhatsApp
     function enviarWhatsApp(e) {
       e.preventDefault();
       const nombre = document.getElementById('nombre').value.trim();
@@ -1390,6 +1741,29 @@
 
       window.open(`https://wa.me/${telefonoFe}?text=${mensaje}`, '_blank');
     }
+
+    // Revelado suave al hacer scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealEls.forEach(el => observer.observe(el));
+    });
   </script>
 
 </body>
