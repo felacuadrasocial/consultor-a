@@ -535,6 +535,22 @@
     color: var(--marron);
   }
 
+  .price-call-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--rosa-claro);
+    font-size: 13.5px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    opacity: 0.9;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .price-call-link:hover {
+    opacity: 1;
+    color: var(--oliva);
+  }
+
   /* Proceso paso a paso */
   .process-steps {
     display: grid;
@@ -569,6 +585,33 @@
     opacity: 0.9;
   }
 
+  /* Banner Llamada Gratuita */
+  .clarity-banner {
+    background-color: var(--rosa-claro);
+    border: 1.5px solid var(--marron);
+    border-radius: 20px;
+    padding: 40px 44px;
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .clarity-banner h3 {
+    font-size: clamp(30px, 3.2vw, 42px);
+    margin-bottom: 10px;
+  }
+
+  .clarity-banner p {
+    font-size: 16px;
+    opacity: 0.9;
+  }
+
+  .clarity-banner-action {
+    text-align: right;
+  }
+
   /* Sobre Fe */
   .about-grid {
     display: grid;
@@ -595,6 +638,21 @@
     border: 1.5px solid var(--marron);
     border-radius: 24px;
     padding: 52px 44px;
+  }
+
+  .call-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--rosa-claro);
+    color: var(--marron);
+    border: 1px solid rgba(84, 48, 28, 0.2);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    margin-top: 14px;
   }
 
   .form-grid {
@@ -862,9 +920,15 @@
     .nav-links a:not(.nav-cta) {
       display: none;
     }
-    .hero, .two-cols, .testimonials-grid, .process-steps, .about-grid {
+    .hero, .two-cols, .testimonials-grid, .process-steps, .about-grid, .clarity-banner {
       grid-template-columns: 1fr;
       gap: 36px;
+    }
+    .clarity-banner {
+      padding: 32px 24px;
+    }
+    .clarity-banner-action {
+      text-align: left;
     }
     .week-item {
       grid-template-columns: 1fr;
@@ -903,7 +967,7 @@
       <a href="#testimonios">Historias</a>
       <a href="#programa">Qué incluye</a>
       <a href="#sobre-mi">Sobre mí</a>
-      <a href="#postular" class="nav-cta">Empezar</a>
+      <a href="#postular" class="nav-cta">Llamada gratuita</a>
     </nav>
   </header>
 
@@ -925,7 +989,7 @@
           <span>Founder @fela__co</span>
         </div>
         <div class="hero-actions">
-          <a href="#postular" class="btn">Conocer mi punto de partida →</a>
+          <a href="#postular" class="btn">Agendar llamada gratuita →</a>
           <a href="#programa" class="btn-outline">Ver qué incluye</a>
         </div>
       </div>
@@ -1113,9 +1177,14 @@
           <span class="price-label">Inversión total</span>
           <span class="price-amount">USD 1.699</span>
           <span class="price-note">Posibilidad de abonar en 2 cuotas · Transferencia local (Uruguay) o medios internacionales</span>
-          <a href="https://wa.me/59891928528?text=Hola%20Fe!%20CRECER%20%E2%80%94%20Quiero%20conocer%20mi%20punto%20de%20partida%20para%20la%20consultor%C3%ADa%201%3A1%20de%205%20semanas%20(USD%201.699)." target="_blank" rel="noopener" class="btn">
-            Conocer mi punto de partida →
+          <a href="#postular" class="btn">
+            Agendar llamada gratuita de 20 min →
           </a>
+          <div>
+            <a href="https://wa.me/59891928528?text=Hola%20Fe!%20CRECER%20%E2%80%94%20Quiero%20agendar%20la%20llamada%20gratuita%20para%20ver%20si%20podemos%20trabajar%20juntas%20en%20la%20consultor%C3%ADa%201%3A1." target="_blank" rel="noopener" class="price-call-link">
+              O escribime directo por WhatsApp para coordinar horario
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1130,18 +1199,32 @@
       <div class="process-steps">
         <div class="step-box">
           <span>Paso 01</span>
-          <h4>Conocemos tu punto de partida</h4>
-          <p>Completás el formulario de abajo (o me enviás <strong>CRECER</strong> por DM) y miramos juntas dónde estás hoy y qué querés lograr.</p>
+          <h4>Llamada gratuita de 20 min</h4>
+          <p>Nos encontramos por Google Meet sin compromiso para mirar tu punto de partida, escuchar qué buscás y ver si somos buen equipo para trabajar juntas.</p>
         </div>
         <div class="step-box">
           <span>Paso 02</span>
           <h4>Reservás tu lugar</h4>
-          <p>Confirmamos disponibilidad, elegimos el horario fijo de nuestros 5 encuentros semanales y formalizamos tu ingreso.</p>
+          <p>Si sentimos que es el momento justo, confirmamos disponibilidad, elegimos el horario fijo de nuestros 5 encuentros semanales y formalizamos tu ingreso.</p>
         </div>
         <div class="step-box">
           <span>Paso 03</span>
           <h4>Arrancamos la Semana 1</h4>
           <p>Te envío unas preguntas clave para preparar nuestra primera sesión y empezamos a construir tu firma.</p>
+        </div>
+      </div>
+
+      <!-- Destacado de Llamada Gratuita -->
+      <div class="clarity-banner">
+        <div>
+          <span class="kicker" style="margin-bottom: 8px;">Sin compromiso · 20 minutos en vivo</span>
+          <h3>¿No sabés si este proceso es para vos? <em>Charlemos antes</em></h3>
+          <p>
+            Reservá una llamada gratuita de exploración para que miremos juntas dónde está hoy tu marca, qué querés lograr y si esta consultoría 1:1 es el paso indicado para vos.
+          </p>
+        </div>
+        <div class="clarity-banner-action">
+          <a href="#postular" class="btn">Pedir mi llamada →</a>
         </div>
       </div>
     </div>
@@ -1174,11 +1257,14 @@
     <div class="container">
       <div class="apply-box">
         <div style="text-align: center;">
-          <span class="kicker">CRECER · Punto de partida</span>
-          <h2>Charlemos sobre <em>tu marca</em></h2>
+          <span class="kicker">CRECER · Llamada de claridad</span>
+          <h2>Agendemos tu <em>llamada gratuita</em></h2>
           <p style="font-size: 16px; opacity: 0.85; max-width: 520px; margin: 0 auto;">
-            Completá estos datos y se abre nuestro WhatsApp con tu mensaje listo para revisar tu punto de partida y disponibilidad.
+            Completá estos datos para que conozca un poco de tu proyecto y coordinemos una charla de 20 minutos por Google Meet para ver si podemos trabajar juntas.
           </p>
+          <div class="call-pill-badge">
+            <span>♥ 20 min en vivo por Google Meet · Sin compromiso</span>
+          </div>
         </div>
 
         <form class="form-grid" onsubmit="enviarWhatsApp(event)">
@@ -1191,11 +1277,11 @@
             <input type="text" id="ig" required placeholder="@tuproyecto">
           </div>
           <div class="form-group full">
-            <label for="objetivo">Contame qué servicios ofrecés y qué sentís que hoy falta para vender más en orgánico</label>
+            <label for="objetivo">Contame qué servicios ofrecés y qué te gustaría conversar en la llamada</label>
             <textarea id="objetivo" rows="4" required placeholder="Qué hacés, cómo venís comunicando hoy y qué resultados querés ver en estas 5 semanas..."></textarea>
           </div>
           <div class="form-group full" style="margin-top: 8px;">
-            <button type="submit" class="btn" style="width: 100%;">Enviar y ver disponibilidad →</button>
+            <button type="submit" class="btn" style="width: 100%;">Coordinar llamada gratuita por WhatsApp →</button>
           </div>
         </form>
       </div>
@@ -1212,8 +1298,12 @@
 
       <div class="faq-list">
         <details>
+          <summary>¿De qué se trata la llamada gratuita?</summary>
+          <p>Es un encuentro de 20 minutos por Google Meet para conocer tu proyecto, escuchar qué estás buscando y mirar juntas si mi consultoría 1:1 es lo que necesitás hoy. No tiene ningún compromiso de compra.</p>
+        </details>
+        <details>
           <summary>¿Cuándo podemos empezar?</summary>
-          <p>Trabajo 1:1 con cupos reducidos por mes para poder meterme de lleno en tu marca. Apenas me escribís revisamos disponibilidad y fijamos nuestra fecha de inicio.</p>
+          <p>Trabajo 1:1 con cupos reducidos por mes para poder meterme de lleno en tu marca. En nuestra llamada revisamos disponibilidad y fijamos nuestra fecha de inicio.</p>
         </details>
         <details>
           <summary>¿Incluye diseño gráfico o armar la web?</summary>
@@ -1221,7 +1311,7 @@
         </details>
         <details>
           <summary>¿Cómo se realiza el pago?</summary>
-          <p>Podés abonar en 1 pago de USD 1.699 o en 2 cuotas (al reservar y a mitad del proceso), por transferencia en Uruguay, PayPal o tarjeta internacional. Al escribirme te paso las opciones según tu país.</p>
+          <p>Podés abonar en 1 pago de USD 1.699 o en 2 cuotas (al reservar y a mitad del proceso), por transferencia en Uruguay, PayPal o tarjeta internacional. Al avanzar te paso las opciones según tu país.</p>
         </details>
       </div>
     </div>
@@ -1249,7 +1339,7 @@
             <li><a href="#testimonios">Historias</a></li>
             <li><a href="#programa">Qué incluye</a></li>
             <li><a href="#sobre-mi">Sobre mí</a></li>
-            <li><a href="#postular">Postular</a></li>
+            <li><a href="#postular">Llamada gratuita</a></li>
           </ul>
         </div>
 
@@ -1266,10 +1356,10 @@
         <div class="footer-col">
           <h4>Contacto directo</h4>
           <p class="footer-contact-text">
-            ¿Querés conocer tu punto de partida antes de decidir? Escribime directo y lo charlamos.
+            ¿Querés coordinar tu llamada gratuita de 20 minutos antes de decidir? Escribime directo y lo charlamos.
           </p>
-          <a href="https://wa.me/59891928528?text=Hola%20Fe!%20CRECER%20%E2%80%94%20Quiero%20conocer%20mi%20punto%20de%20partida%20para%20la%20consultor%C3%ADa%201%3A1." target="_blank" rel="noopener" class="footer-wa-link">
-            WhatsApp directo →
+          <a href="https://wa.me/59891928528?text=Hola%20Fe!%20CRECER%20%E2%80%94%20Quiero%20agendar%20la%20llamada%20gratuita%20de%2020%20min%20para%20ver%20si%20podemos%20trabajar%20juntas." target="_blank" rel="noopener" class="footer-wa-link">
+            Agendar llamada →
           </a>
         </div>
       </div>
@@ -1296,7 +1386,7 @@
       const objetivo = document.getElementById('objetivo').value.trim();
 
       const telefonoFe = '59891928528';
-      const mensaje = `Hola Fe! CRECER — Quiero conocer mi punto de partida para la consultoría 1:1 de 5 semanas (USD 1.699).%0A%0A*Nombre:* ${encodeURIComponent(nombre)}%0A*Proyecto / IG:* ${encodeURIComponent(ig)}%0A*Sobre mi marca:* ${encodeURIComponent(objetivo)}`;
+      const mensaje = `Hola Fe! CRECER — Quiero agendar mi llamada gratuita de 20 min para ver si podemos trabajar juntas en la consultoría 1:1.%0A%0A*Nombre:* ${encodeURIComponent(nombre)}%0A*Proyecto / IG:* ${encodeURIComponent(ig)}%0A*Sobre mi marca:* ${encodeURIComponent(objetivo)}`;
 
       window.open(`https://wa.me/${telefonoFe}?text=${mensaje}`, '_blank');
     }
