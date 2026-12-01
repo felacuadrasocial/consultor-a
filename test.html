@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diagnóstico de Marca y Firma · Fe Lacuadra</title>
+<title>Diagnóstico de Marca, Firma y Ventas · Fe Lacuadra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -373,11 +373,11 @@
       <span class="kicker">Diagnóstico de profundidad · 2 minutos</span>
       <h1>Descubrí qué está frenando tus ventas orgánicas (incluso lo que <em>todavía no ves</em>)</h1>
       <p class="lead">
-        Muchas veces el freno no está en trabajar más ni en publicar más: está en puntos ciegos como no tener un hilo conductor o no haber construido una firma propia. Respondé 7 preguntas y mirá tu radiografía real.
+        Muchas veces el freno no está en trabajar más ni en publicar más: está en puntos ciegos como no tener un hilo conductor, no haber construido una firma propia o no haber trabajado la confianza que lleva al cierre. Respondé 9 preguntas y mirá tu radiografía real.
       </p>
       <div class="meta-pills">
-        <span class="pill">7 preguntas</span>
-        <span class="pill">Puntos ciegos</span>
+        <span class="pill">9 preguntas</span>
+        <span class="pill">Firma · Influencia · Cierre</span>
         <span class="pill">Devolución inmediata</span>
       </div>
       <button type="button" class="btn" id="btn-start">Empezar diagnóstico →</button>
@@ -387,8 +387,8 @@
     <section id="screen-quiz" class="test-card hidden">
       <div class="progress-wrap">
         <div class="progress-top">
-          <span id="q-counter">Pregunta 1 de 7</span>
-          <span id="q-percent">14%</span>
+          <span id="q-counter">Pregunta 1 de 9</span>
+          <span id="q-percent">11%</span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill" id="progress-fill"></div>
@@ -419,7 +419,7 @@
       </div>
 
       <div class="result-box">
-        <h3>Qué cambia cuando lo ordenás</h3>
+        <h3>Qué cambia en tu influencia y en el cierre cuando lo ordenás</h3>
         <p id="res-action"></p>
         <p id="res-organic"></p>
       </div>
@@ -466,6 +466,15 @@
         ]
       },
       {
+        area: "Influencia real",
+        text: "Cuando hablás de tu criterio o de cómo ves tu oficio, ¿qué pasa con quienes te leen o te escuchan?",
+        options: [
+          { label: "Toman mi criterio como referencia y confían en cómo encaro las cosas", profile: "firma" },
+          { label: "Les resuena lo que digo, pero todavía no me ven como referente indiscutida de mi propuesta", profile: "firma_oculta" },
+          { label: "Siento que me falta peso de influencia para que mi palabra mueva decisiones", profile: "hilo" }
+        ]
+      },
+      {
         area: "Tracción vs. aprobación",
         text: "¿Qué es lo que más pasa hoy cuando compartís contenido en orgánico?",
         options: [
@@ -481,6 +490,15 @@
           { label: "Están bastante alineados, aunque quiero darle todavía más fuerza estratégica", profile: "firma" },
           { label: "Mi servicio vale más de lo que hoy proyecta mi comunicación o mi presencia", profile: "firma_oculta" },
           { label: "Siento que cada cosa va por su lado: lo visual, los textos y la venta", profile: "hilo" }
+        ]
+      },
+      {
+        area: "Cierre de ventas",
+        text: "Cuando una persona interesada llega a hablar de precios, propuestas o contratación, ¿cómo suele darse el cierre?",
+        options: [
+          { label: "Fluye con claridad porque ya llega confiada en mi mirada y en lo que ofrezco", profile: "firma" },
+          { label: "Se estira, pide demasiadas vueltas o se frena por dudas que no trabajé antes", profile: "hilo" },
+          { label: "Me cuesta pasar de la conversación o el interés al cierre concreto", profile: "firma_oculta" }
         ]
       },
       {
@@ -503,11 +521,11 @@
       },
       {
         area: "Mirada sobre tu negocio",
-        text: "Si fueras clienta entrando hoy a tu marca por primera vez, ¿qué te faltaría sentir para confiar?",
+        text: "Si fueras clienta entrando hoy a tu marca por primera vez, ¿qué te faltaría sentir para confiar y comprar?",
         options: [
-          { label: "Casi nada: ya se percibe claridad, aunque quiero afinar y escalar", profile: "firma" },
+          { label: "Casi nada: ya se percibe claridad, aunque quiero afinar y cerrar con más soltura", profile: "firma" },
           { label: "Ver cómo se conecta lo que digo con el acompañamiento o servicio real", profile: "hilo" },
-          { label: "Sentir una identidad con firma propia, criterio y rumbo definido", profile: "firma_oculta" }
+          { label: "Sentir una identidad con firma propia, influencia real y rumbo de venta claro", profile: "firma_oculta" }
         ]
       }
     ];
@@ -515,27 +533,27 @@
     const PROFILES = {
       hilo: {
         badge: "Diagnóstico · Falta de hilo conductor",
-        title: "Tenés contenido y movimiento, pero te falta un <em>hilo conductor</em> que una la historia",
-        summary: "Cuando las piezas no están hiladas entre sí, quien te lee puede disfrutar un post suelto, pero no construye una imagen acumulada de tu autoridad ni de tu propuesta.",
-        blindspot: "Muchas veces creés que el problema es 'no publicar con suficiente frecuencia' o 'no encontrar el formato ideal', cuando en realidad falta el hilo que conecte tu mirada, tu servicio y la decisión de compra.",
-        action: "Al construir un hilo conductor, cada pieza deja de empezar de cero y empieza a sumar a una misma conversación que prepara el terreno para vender.",
-        organic: "Tu contenido orgánico gana peso cuando cada publicación cumple un rol claro dentro de un sistema, no cuando depende del ánimo del día."
+        title: "Tenés contenido y movimiento, pero te falta un <em>hilo conductor</em> que construya influencia y cierre",
+        summary: "Cuando las piezas no están hiladas entre sí, quien te lee puede disfrutar un post suelto, pero no acumula confianza ni ve un camino claro hacia la compra.",
+        blindspot: "Muchas veces creés que el problema es 'no publicar con suficiente frecuencia' o 'no encontrar el formato ideal', cuando en realidad falta el hilo que conecte tu mirada, tu influencia y la decisión de cerrar.",
+        action: "Al construir un hilo conductor, cada pieza deja de empezar de cero y empieza a sumar a una misma conversación que prepara la confianza antes de vender.",
+        organic: "Tu contenido orgánico gana influencia real cuando cada publicación cumple un rol claro hacia la conversación y el cierre, no cuando depende del ánimo del día."
       },
       firma_oculta: {
         badge: "Diagnóstico · Firma sin definir",
-        title: "Sabés mucho de tu oficio, pero todavía no tenés una <em>firma propia</em> que te diferencie",
-        summary: "Cuando no hay una firma clara, tu marca compite por comparación: quien entra ve conocimiento, pero no distingue qué hace única tu mirada frente a otras opciones similares.",
-        blindspot: "Es habitual pensar que vender en orgánico depende de tener más alcance o más seguidores, cuando lo que frena la conversión es no haber bajado a tierra tu firma, tu criterio y el valor real de tu propuesta.",
-        action: "Definir tu firma ordena cómo te posicionás, eleva la percepción de valor y hace que quienes conectan contigo lo hagan por lo que sos y no solo por el precio.",
-        organic: "Con una firma clara, los contenidos orgánicos filtran mejor: atraen a personas más alineadas y reducen la fricción antes de vender."
+        title: "Sabés mucho de tu oficio, pero todavía no tenés una <em>firma propia</em> que respalde tu influencia y tus cierres",
+        summary: "Cuando no hay una firma clara, tu marca compite por comparación: quien entra ve conocimiento, pero no siente la autoridad propia que hace que el cierre se dé con naturalidad.",
+        blindspot: "Es habitual pensar que vender en orgánico depende de tener más alcance o más seguidores, cuando lo que frena la influencia y el cierre es no haber bajado a tierra tu firma, tu criterio y el valor real de tu propuesta.",
+        action: "Definir tu firma ordena cómo te posicionás, fortalece tu influencia en quienes te leen y hace que el cierre sea consecuencia de una confianza ya construida.",
+        organic: "Con una firma clara, los contenidos orgánicos filtran mejor: atraen a personas más alineadas y reducen la fricción al momento de cerrar."
       },
       firma: {
         badge: "Diagnóstico · Base con firma por afilar",
-        title: "Ya tenés base y criterio: el salto está en <em>afilar tu firma</em> y darle más intención a la venta",
-        summary: "No partís desde cero: tenés experiencia y una base real, pero todavía podés afinar cómo conectás tu firma, tu universo de marca y tus contenidos orgánicos para vender con más fuerza.",
-        blindspot: "Cuando ya hay algo funcionando, el punto ciego suele ser conformarse con 'ir tirando' o publicar de forma intuitiva, en vez de estructurar una dirección creativa y estratégica que multiplique resultados.",
-        action: "Afirmar tu dirección creativa y comercial permite sostener ventas orgánicas más estables, con piezas mejor pensadas y mayor claridad en cada paso.",
-        organic: "En este punto, el contenido orgánico deja de ser solo presencia y se convierte en una herramienta concreta de autoridad y flujo de caja."
+        title: "Ya tenés base y criterio: el salto está en <em>afilar tu firma</em> para multiplicar influencia y cierres",
+        summary: "No partís desde cero: tenés experiencia y una base real, pero todavía podés afinar cómo conectás tu firma, tu influencia y tus contenidos orgánicos para cerrar con mayor consistencia.",
+        blindspot: "Cuando ya hay algo funcionando, el punto ciego suele ser conformarse con 'ir tirando' o dejar el cierre librado a la improvisación, en vez de estructurar una dirección creativa y comercial que sostenga las ventas.",
+        action: "Afirmar tu dirección creativa y comercial permite elevar tu influencia, defender mejor tus valores y cerrar con más calma y previsibilidad.",
+        organic: "En este punto, el contenido orgánico deja de ser solo presencia y se convierte en una herramienta concreta de influencia, confianza y flujo de caja."
       }
     };
 
