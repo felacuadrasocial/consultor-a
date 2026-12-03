@@ -157,8 +157,8 @@
   }
 
   h1 {
-    font-size: clamp(48px, 6.2vw, 82px);
-    margin-bottom: 22px;
+    font-size: clamp(46px, 5.8vw, 76px);
+    margin-bottom: 20px;
   }
 
   h2 {
@@ -175,6 +175,17 @@
     font-size: clamp(18px, 1.5vw, 21px);
     line-height: 1.62;
     opacity: 0.94;
+  }
+
+  .hero-method-claim {
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.3;
+    color: var(--marron);
+    padding: 14px 20px;
+    background-color: var(--rosa-claro);
+    border-left: 3px solid var(--magenta);
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 20px;
   }
 
   .hero-sublead {
@@ -278,12 +289,13 @@
     opacity: 0;
     animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
-  .hero-copy > *:nth-child(1) { animation-delay: 0.08s; }
-  .hero-copy > *:nth-child(2) { animation-delay: 0.18s; }
-  .hero-copy > *:nth-child(3) { animation-delay: 0.28s; }
-  .hero-copy > *:nth-child(4) { animation-delay: 0.36s; }
-  .hero-copy > *:nth-child(5) { animation-delay: 0.44s; }
-  .hero-copy > *:nth-child(6) { animation-delay: 0.52s; }
+  .hero-copy > *:nth-child(1) { animation-delay: 0.06s; }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.14s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.22s; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.30s; }
+  .hero-copy > *:nth-child(5) { animation-delay: 0.38s; }
+  .hero-copy > *:nth-child(6) { animation-delay: 0.46s; }
+  .hero-copy > *:nth-child(7) { animation-delay: 0.54s; }
 
   .hero-actions {
     margin-top: 32px;
@@ -317,7 +329,7 @@
     box-shadow: 20px 20px 0px var(--magenta);
   }
 
-  /* CINTA CONTINUA EDITORIAL (MARQUEE) */
+  /* CINTA CONTINUA EDITORIAL */
   .ticker-ribbon {
     background-color: var(--rosa-claro);
     color: var(--marron);
@@ -363,7 +375,7 @@
     line-height: 1;
   }
 
-  /* Fondos de sección con carácter */
+  /* Fondos de sección */
   .bg-marron {
     background-color: var(--marron);
     color: var(--crema);
@@ -402,7 +414,7 @@
     border-bottom: 1.5px solid var(--marron);
   }
 
-  /* Manifiesto / Derribo de objeción */
+  /* Manifiesto */
   .manifesto-box {
     max-width: 820px;
     margin: 0 auto;
@@ -475,9 +487,9 @@
     transform: rotate(72deg) scale(1.2);
   }
 
-  /* LA FIRMA · THE METHOD */
+  /* LA FIRMA THE METHOD */
   .method-header {
-    max-width: 820px;
+    max-width: 860px;
     margin-bottom: 48px;
   }
 
@@ -494,20 +506,6 @@
     padding: 7px 16px;
     border-radius: 999px;
     margin-bottom: 18px;
-  }
-
-  .method-tagline {
-    font-family: var(--serif);
-    font-size: clamp(26px, 2.8vw, 36px);
-    line-height: 1.2;
-    color: var(--marron);
-    margin-top: -10px;
-    margin-bottom: 20px;
-  }
-
-  .method-tagline em {
-    color: var(--magenta);
-    font-style: italic;
   }
 
   .method-grid {
@@ -1100,7 +1098,7 @@
     opacity: 0.92;
   }
 
-  /* FOOTER EDITORIAL MULTICOLUMNA */
+  /* FOOTER */
   footer.site-footer {
     background-color: var(--marron);
     color: var(--crema);
@@ -1277,7 +1275,7 @@
     font-weight: 700;
   }
 
-  /* CLASES DE REVELADO AL SCROLL */
+  /* REVELADO AL SCROLL */
   .reveal {
     opacity: 0;
     transform: translateY(28px);
@@ -1294,43 +1292,24 @@
   .reveal-delay-3 { transition-delay: 0.24s; }
   .reveal-delay-4 { transition-delay: 0.32s; }
 
-  /* KEYFRAMES */
   @keyframes marqueeScroll {
     0% { transform: translateX(0); }
     100% { transform: translateX(-100%); }
   }
 
   @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes fadeDown {
-    from {
-      opacity: 0;
-      transform: translateY(-14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-14px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes pulseDot {
-    0%, 100% {
-      transform: scale(1);
-      opacity: 1;
-    }
-    50% {
-      transform: scale(1.45);
-      opacity: 0.6;
-    }
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: 0.6; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1339,53 +1318,25 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
-    .reveal {
-      opacity: 1;
-      transform: none;
-    }
+    .reveal { opacity: 1; transform: none; }
   }
 
   @media (max-width: 860px) {
-    .nav-links a:not(.nav-cta) {
-      display: none;
-    }
+    .nav-links a:not(.nav-cta) { display: none; }
     .hero, .two-cols, .testimonials-grid, .process-steps, .about-grid, .clarity-banner, .method-grid {
       grid-template-columns: 1fr;
       gap: 32px;
     }
-    .clarity-banner {
-      padding: 32px 24px;
-    }
-    .clarity-banner-action {
-      text-align: left;
-    }
-    .week-item {
-      grid-template-columns: 1fr;
-      gap: 6px;
-    }
-    .hero-photo img {
-      margin: 0 auto;
-    }
-    .program-wrapper {
-      padding: 36px 24px;
-    }
-    .form-grid {
-      grid-template-columns: 1fr;
-    }
-    .apply-box {
-      padding: 36px 24px;
-    }
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 36px;
-    }
-    .footer-bottom {
-      flex-direction: column;
-      text-align: center;
-    }
-    .ticker-item {
-      font-size: 21px;
-    }
+    .clarity-banner { padding: 32px 24px; }
+    .clarity-banner-action { text-align: left; }
+    .week-item { grid-template-columns: 1fr; gap: 6px; }
+    .hero-photo img { margin: 0 auto; }
+    .program-wrapper { padding: 36px 24px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .apply-box { padding: 36px 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .ticker-item { font-size: 21px; }
   }
 </style>
 </head>
@@ -1395,7 +1346,7 @@
   <header class="nav">
     <a href="https://felacuadra.com" class="logo">Fe <em>Lacuadra</em></a>
     <nav class="nav-links">
-      <a href="#metodo">La Firma · The Method</a>
+      <a href="#metodo">La Firma The Method</a>
       <a href="#recorrido">El proceso</a>
       <a href="#testimonios">Historias</a>
       <a href="#programa">Qué incluye</a>
@@ -1403,14 +1354,15 @@
     </nav>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO (AL PRINCIPIO) -->
   <div class="container">
     <div class="hero">
       <div class="hero-copy">
         <span class="kicker">Consultoría de Marca 1:1 · 5 Semanas</span>
+        <div class="hero-method-claim">𝑳𝒂 𝑭𝒊𝒓𝒎𝒂 𝑻𝒉𝒆 𝑴𝒆𝒕𝒉𝒐𝒅: Tu visión en una marca que convierte.</div>
         <h1>Vendé tus servicios desde tu <em>propia firma</em> solo con contenidos orgánicos</h1>
         <p class="lead">
-          Conectamos cada punto de tu marca —desde tu universo visual hasta tu oferta y cada pieza de comunicación— aplicando <strong>LA FIRMA · The Method</strong> para atraer a las personas correctas, generar confianza y sostener ventas reales desde lo orgánico.
+          Conectamos cada punto de tu marca —desde tu universo visual hasta tu oferta y cada pieza de comunicación— para atraer a las personas correctas, generar confianza y sostener ventas reales desde lo orgánico.
         </p>
         <p class="hero-sublead">
           Un proceso profundo de 5 semanas con intención estratégica y dirección creativa mano a mano para que veas avances concretos en tu negocio.
@@ -1432,10 +1384,10 @@
     </div>
   </div>
 
-  <!-- CINTA EDITORIAL CONTINUA (MARQUEE) -->
+  <!-- CINTA EDITORIAL CONTINUA -->
   <div class="ticker-ribbon" aria-label="Pilares de la consultoría">
     <div class="ticker-track">
-      <span class="ticker-item"><em>La Firma The Method</em>: Tu visión en una marca que convierte</span>
+      <span class="ticker-item">𝑳𝒂 𝑭𝒊𝒓𝒎𝒂 𝑻𝒉𝒆 𝑴𝒆𝒕𝒉𝒐𝒅: Tu visión en una marca que convierte.</span>
       <span class="ticker-sep">★</span>
       <span class="ticker-item">Contenidos orgánicos</span>
       <span class="ticker-sep">★</span>
@@ -1449,7 +1401,7 @@
       <span class="ticker-sep">★</span>
     </div>
     <div class="ticker-track" aria-hidden="true">
-      <span class="ticker-item"><em>La Firma The Method</em>: Tu visión en una marca que convierte</span>
+      <span class="ticker-item">𝑳𝒂 𝑭𝒊𝒓𝒎𝒂 𝑻𝒉𝒆 𝑴𝒆𝒕𝒉𝒐𝒅: Tu visión en una marca que convierte.</span>
       <span class="ticker-sep">★</span>
       <span class="ticker-item">Contenidos orgánicos</span>
       <span class="ticker-sep">★</span>
@@ -1464,7 +1416,7 @@
     </div>
   </div>
 
-  <!-- BLOQUE OSCURO: REENCUADRE Y DERRIBO DE OBJECIÓN -->
+  <!-- MANIFIESTO -->
   <section class="bg-marron">
     <div class="container">
       <div class="manifesto-box reveal">
@@ -1506,13 +1458,12 @@
     </div>
   </section>
 
-  <!-- LA FIRMA · THE METHOD -->
+  <!-- LA FIRMA THE METHOD -->
   <section id="metodo" class="bg-rosa">
     <div class="container">
       <div class="method-header reveal">
         <span class="method-badge">★ El corazón de la consultoría 1:1</span>
         <h2><em>La Firma</em> The Method</h2>
-        <p class="method-tagline"><em>La Firma The Method:</em> Tu visión en una marca que convierte.</p>
         <p class="lead">
           En esta consultoría 1:1 trabajamos adentro de tu negocio con mi método propio. Un sistema pensado para que dejes de crear contenido suelto y construyas una marca reconocible donde identidad, comunicación y venta trabajan juntas.
         </p>
@@ -1704,7 +1655,7 @@
           <span class="program-badge">Acompañamiento 1:1 · 5 Semanas</span>
           <h2>Consultoría de Marca <em>1:1</em></h2>
           <p class="lead">
-            Un proceso cercano y estratégico donde implementamos <strong>La Firma The Method</strong> (<em>tu visión en una marca que convierte</em>) para construir tu identidad, ordenar tu oferta y hacer que tus contenidos orgánicos vendan tus servicios.
+            Un proceso cercano y estratégico donde implementamos <strong>La Firma The Method</strong> para construir tu identidad, ordenar tu oferta y hacer que tus contenidos orgánicos vendan tus servicios.
           </p>
         </div>
 
@@ -1778,7 +1729,7 @@
             Hace más de 7 años acompaño a personas y proyectos a construir marcas con identidad, criterio y dirección creativa que se sostienen en el tiempo.
           </p>
           <p style="margin-top: 18px; font-size: 16px; line-height: 1.68;">
-            De todo ese recorrido nació <strong>La Firma The Method: tu visión en una marca que convierte</strong>. Mi forma de unir estrategia, oferta y sensibilidad estética para que vender tus servicios desde lo orgánico no dependa de gritar más fuerte ni de copiar moldes ajenos, sino de construir una firma reconocible y cercana.
+            De todo ese recorrido nació <strong>La Firma The Method</strong>: mi forma de unir estrategia, oferta y sensibilidad estética para que vender tus servicios desde lo orgánico no dependa de gritar más fuerte ni de copiar moldes ajenos, sino de construir una firma reconocible y cercana.
           </p>
           <div class="hero-actions">
             <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada gratuita <span class="arrow">→</span></a>
@@ -1910,7 +1861,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 Fe Lacuadra. Todos los derechos reservados.</span>
-        <span>La Firma The Method · Tu visión en una marca que convierte</span>
+        <span>Hecho con estrategia y dirección creativa</span>
       </div>
 
       <div class="footer-credit-wrap">
