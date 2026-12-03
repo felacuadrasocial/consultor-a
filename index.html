@@ -496,6 +496,20 @@
     margin-bottom: 18px;
   }
 
+  .method-tagline {
+    font-family: var(--serif);
+    font-size: clamp(26px, 2.8vw, 36px);
+    line-height: 1.2;
+    color: var(--marron);
+    margin-top: -10px;
+    margin-bottom: 20px;
+  }
+
+  .method-tagline em {
+    color: var(--magenta);
+    font-style: italic;
+  }
+
   .method-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -669,6 +683,10 @@
     color: var(--crema);
   }
 
+  .testimonial-card.solido-marron .testimonial-origin {
+    color: var(--rosa-claro);
+  }
+
   .testimonial-card.solido-azul .testimonial-quote-mark {
     color: var(--marron);
   }
@@ -698,6 +716,21 @@
     color: var(--marron);
     display: block;
     line-height: 1.15;
+  }
+
+  .testimonial-origin {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    display: block;
+    margin-top: 4px;
+  }
+
+  .testimonial-card.solido-azul .testimonial-origin {
+    color: var(--marron);
+    opacity: 0.85;
   }
 
   /* Tarjeta Única del Programa 1:1 */
@@ -1402,7 +1435,7 @@
   <!-- CINTA EDITORIAL CONTINUA (MARQUEE) -->
   <div class="ticker-ribbon" aria-label="Pilares de la consultoría">
     <div class="ticker-track">
-      <span class="ticker-item">LA FIRMA · <em>The Method</em></span>
+      <span class="ticker-item"><em>La Firma The Method</em>: Tu visión en una marca que convierte</span>
       <span class="ticker-sep">★</span>
       <span class="ticker-item">Contenidos orgánicos</span>
       <span class="ticker-sep">★</span>
@@ -1416,7 +1449,7 @@
       <span class="ticker-sep">★</span>
     </div>
     <div class="ticker-track" aria-hidden="true">
-      <span class="ticker-item">LA FIRMA · <em>The Method</em></span>
+      <span class="ticker-item"><em>La Firma The Method</em>: Tu visión en una marca que convierte</span>
       <span class="ticker-sep">★</span>
       <span class="ticker-item">Contenidos orgánicos</span>
       <span class="ticker-sep">★</span>
@@ -1478,9 +1511,10 @@
     <div class="container">
       <div class="method-header reveal">
         <span class="method-badge">★ El corazón de la consultoría 1:1</span>
-        <h2><em>LA FIRMA</em> · The Method</h2>
+        <h2><em>La Firma</em> The Method</h2>
+        <p class="method-tagline"><em>La Firma The Method:</em> Tu visión en una marca que convierte.</p>
         <p class="lead">
-          En esta consultoría 1:1 trabajamos adentro de tu negocio con mi método propio: <strong>LA FIRMA · The Method</strong>. Un sistema pensado para que dejes de crear contenido suelto y construyas una marca reconocible donde identidad, comunicación y venta trabajan juntas.
+          En esta consultoría 1:1 trabajamos adentro de tu negocio con mi método propio. Un sistema pensado para que dejes de crear contenido suelto y construyas una marca reconocible donde identidad, comunicación y venta trabajan juntas.
         </p>
       </div>
 
@@ -1536,7 +1570,7 @@
 
       <div class="method-footer-note reveal">
         <p>
-          <strong>Todo aplicado 1:1 a tu marca:</strong> no te llevás teoría suelta, sino <strong>LA FIRMA · The Method</strong> bajado pieza por pieza a tus servicios, tu comunicación y tu forma de vender.
+          <strong>Todo aplicado 1:1 a tu marca:</strong> no te llevás teoría suelta, sino <strong>La Firma The Method</strong> bajado pieza por pieza a tus servicios, tu comunicación y tu forma de vender.
         </p>
         <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Aplicarlo en mi marca <span class="arrow">→</span></a>
       </div>
@@ -1548,7 +1582,7 @@
     <div class="container">
       <div class="reveal">
         <span class="kicker">El recorrido</span>
-        <h2>Cinco semanas implementando <em>LA FIRMA · The Method</em></h2>
+        <h2>Cinco semanas implementando <em>La Firma The Method</em></h2>
         <p class="lead" style="max-width: 720px;">
           Paso a paso, conectamos estrategia, identidad, oferta y comunicación para que vender desde lo orgánico tenga sentido, dirección y continuidad.
         </p>
@@ -1611,11 +1645,12 @@
           <div>
             <span class="testimonial-quote-mark" aria-hidden="true">“</span>
             <p class="testimonial-text">
-              Trabajar juntas ordenó todo lo que tenía en la cabeza y lo convirtió en una marca con identidad propia. Hoy comunico con mucha más claridad y la gente llega entendiendo qué hago y por qué elegirme.
+              Ya no siento estrés y ansiedad al crear contenido, ni tampoco necesidad de subir de forma diaria sin sentido… los días que estuve desaparecida me agendaron clases.
             </p>
           </div>
           <div class="testimonial-author">
-            <span class="testimonial-name">Valen Vásquez</span>
+            <span class="testimonial-name">Alejandra Araujo</span>
+            <span class="testimonial-origin">Desde Panamá</span>
           </div>
         </article>
 
@@ -1623,11 +1658,12 @@
           <div>
             <span class="testimonial-quote-mark" aria-hidden="true">“</span>
             <p class="testimonial-text">
-              Pasé de publicar sin saber bien hacia dónde iba a tener un hilo conductor claro que conecta con las personas que realmente quieren contratarme.
+              Gracias por acompañarme en uno de los procesos más bonitos de mi vida. Ha sido liberador, con muchos “ahá moments”, y sanador. Cada sesión ha sido preciosa, y tu delicadeza y profesionalidad ha sido una caricia para mi alma emprendedora. Gracias por la paciencia, el sostén y la comprensión tan sutil que tienes. Te mando un abrazo grande desde España, ¡esto es sólo el comienzo!
             </p>
           </div>
           <div class="testimonial-author">
-            <span class="testimonial-name">Clienta de consultoría</span>
+            <span class="testimonial-name">Bárbara Gutierrez Rodriguez</span>
+            <span class="testimonial-origin">Desde España</span>
           </div>
         </article>
 
@@ -1635,11 +1671,12 @@
           <div>
             <span class="testimonial-quote-mark" aria-hidden="true">“</span>
             <p class="testimonial-text">
-              La mirada de Fe une estrategia y sensibilidad estética de una forma súper práctica. Dejé de sentir que tenía que convencer a cada paso y empecé a mostrarme con respaldo.
+              ¡Ay, Ferni! Te escribo rapidito para decirte que estoy súper feliz de haber renovado para esta nueva etapa juntas. Es que de verdad ¡el cambio fue brutal! Pasé de no saber cómo vender mi propuesta a agotar todos los cupos en el primer lanzamiento que armamos. La gente me escribe diciendo lo increíble que se ve todo. Tener tu guía para lo que se viene me da una paz gigante. ¡Súper lista para seguir rompiéndola juntas! Un abrazo enorme.
             </p>
           </div>
           <div class="testimonial-author">
-            <span class="testimonial-name">Emprendedora de servicios</span>
+            <span class="testimonial-name">Pilar García</span>
+            <span class="testimonial-origin">Desde Argentina</span>
           </div>
         </article>
 
@@ -1647,11 +1684,12 @@
           <div>
             <span class="testimonial-quote-mark" aria-hidden="true">“</span>
             <p class="testimonial-text">
-              Tener acompañamiento 1:1 en estas semanas marcó un antes y un después en cómo presento mis propuestas y en la seguridad con la que hablo de mi trabajo.
+              Qué valioso es habitar espacios que te recuerdan que eso que sueñas, eso que deseas y visualizas para tu vida, realmente es posible para ti. Agradecida por acompañarme hace más de 2 años en espacios que no solo impulsan tu negocio, sino que también nutren el alma, la espiritualidad y la creatividad. Gracias por ser fiel a tu esencia, por compartir tu arte y por ayudarme a encontrar mi propia voz y mi manera de liderar desde la conciencia, la autenticidad y el corazón.
             </p>
           </div>
           <div class="testimonial-author">
-            <span class="testimonial-name">Creadora y consultora</span>
+            <span class="testimonial-name">Valentina Vásquez</span>
+            <span class="testimonial-origin">Desde Chile</span>
           </div>
         </article>
       </div>
@@ -1666,12 +1704,12 @@
           <span class="program-badge">Acompañamiento 1:1 · 5 Semanas</span>
           <h2>Consultoría de Marca <em>1:1</em></h2>
           <p class="lead">
-            Un proceso cercano y estratégico donde implementamos <strong>LA FIRMA · The Method</strong> para construir tu identidad, ordenar tu oferta y hacer que tus contenidos orgánicos vendan tus servicios.
+            Un proceso cercano y estratégico donde implementamos <strong>La Firma The Method</strong> (<em>tu visión en una marca que convierte</em>) para construir tu identidad, ordenar tu oferta y hacer que tus contenidos orgánicos vendan tus servicios.
           </p>
         </div>
 
         <ul class="program-features">
-          <li><strong>5 semanas de trabajo 1:1</strong> aplicando <em>LA FIRMA · The Method</em> con intención estratégica y dirección creativa sobre tu negocio.</li>
+          <li><strong>5 semanas de trabajo 1:1</strong> aplicando <em>La Firma The Method</em> con intención estratégica y dirección creativa sobre tu negocio.</li>
           <li><strong>Personalidad, Concepto y Atmósfera</strong> definidos a medida para destacar desde tu propia firma sin sonar genérica.</li>
           <li><strong>Diseño de tu Casa Creativa y tu Hilo Conductor</strong> para que tus contenidos orgánicos generen confianza, cercanía y respaldo.</li>
           <li><strong>Oferta de servicios y camino de compra</strong> ordenados para que quien te lee entienda tu propuesta y quiera avanzar con vos.</li>
@@ -1702,7 +1740,7 @@
           <div class="step-box" style="border-top-color: var(--oliva);">
             <span>02</span>
             <h4>Revisamos tu panorama</h4>
-            <p>Miramos qué está funcionando, qué frena las ventas desde lo orgánico y cómo aplicaría <em>LA FIRMA · The Method</em> en tu caso.</p>
+            <p>Miramos qué está funcionando, qué frena las ventas desde lo orgánico y cómo aplicaría <em>La Firma The Method</em> en tu caso.</p>
           </div>
           <div class="step-box" style="border-top-color: var(--oliva);">
             <span>03</span>
@@ -1740,7 +1778,7 @@
             Hace más de 7 años acompaño a personas y proyectos a construir marcas con identidad, criterio y dirección creativa que se sostienen en el tiempo.
           </p>
           <p style="margin-top: 18px; font-size: 16px; line-height: 1.68;">
-            De todo ese recorrido nació <strong>LA FIRMA · The Method</strong>: mi forma de unir estrategia, oferta y sensibilidad estética para que vender tus servicios desde lo orgánico no dependa de gritar más fuerte ni de copiar moldes ajenos, sino de construir una firma reconocible y cercana.
+            De todo ese recorrido nació <strong>La Firma The Method: tu visión en una marca que convierte</strong>. Mi forma de unir estrategia, oferta y sensibilidad estética para que vender tus servicios desde lo orgánico no dependa de gritar más fuerte ni de copiar moldes ajenos, sino de construir una firma reconocible y cercana.
           </p>
           <div class="hero-actions">
             <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada gratuita <span class="arrow">→</span></a>
@@ -1813,7 +1851,7 @@
         </details>
 
         <details class="reveal">
-          <summary>¿Cómo aplicamos LA FIRMA · The Method durante las 5 semanas?</summary>
+          <summary>¿Cómo aplicamos La Firma The Method durante las 5 semanas?</summary>
           <p>Es un proceso 1:1 cercano y práctico donde trabajamos semana a semana cada pilar —Personalidad, Concepto, Atmósfera, Casa Creativa, Hilo Conductor y Oferta de servicios y camino de compra— directamente sobre tu marca.</p>
         </details>
 
@@ -1843,7 +1881,7 @@
         <div class="footer-col">
           <h4>Navegación</h4>
           <ul>
-            <li><a href="#metodo">LA FIRMA · The Method</a></li>
+            <li><a href="#metodo">La Firma The Method</a></li>
             <li><a href="#recorrido">El proceso</a></li>
             <li><a href="#testimonios">Historias</a></li>
             <li><a href="#programa">Qué incluye</a></li>
@@ -1872,7 +1910,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 Fe Lacuadra. Todos los derechos reservados.</span>
-        <span>Consultoría de Marca 1:1 · LA FIRMA · The Method</span>
+        <span>La Firma The Method · Tu visión en una marca que convierte</span>
       </div>
 
       <div class="footer-credit-wrap">
