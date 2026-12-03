@@ -407,6 +407,26 @@
     text-underline-offset: 6px;
   }
 
+  .bg-fucsia {
+    background-color: var(--magenta);
+    color: var(--crema);
+    border-top: 1.5px solid var(--marron);
+    border-bottom: 1.5px solid var(--marron);
+  }
+
+  .bg-fucsia .kicker {
+    color: var(--rosa-claro);
+    border-bottom: 1.5px solid var(--rosa-claro);
+    padding-bottom: 3px;
+  }
+
+  .bg-fucsia h2 em {
+    color: var(--rosa-claro);
+    text-decoration: underline;
+    text-decoration-color: var(--crema);
+    text-underline-offset: 6px;
+  }
+
   .bg-rosa {
     background-color: var(--rosa-claro);
     color: var(--marron);
@@ -589,7 +609,7 @@
   /* Recorrido de las 5 semanas */
   .weeks-list {
     margin-top: 40px;
-    border-top: 1.5px solid var(--marron);
+    border-top: 1.5px solid rgba(250, 245, 237, 0.45);
   }
 
   .week-item {
@@ -597,14 +617,14 @@
     grid-template-columns: 170px 1fr;
     gap: 24px;
     padding: 32px 14px;
-    border-bottom: 1px solid rgba(84, 48, 28, 0.22);
+    border-bottom: 1px solid rgba(250, 245, 237, 0.28);
     align-items: baseline;
     border-radius: 10px;
     transition: background-color 0.28s ease, padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .week-item:hover {
-    background-color: rgba(255, 228, 247, 0.45);
+    background-color: rgba(84, 48, 28, 0.22);
     padding-left: 24px;
   }
 
@@ -612,7 +632,7 @@
     font-family: var(--serif);
     font-size: 28px;
     font-style: italic;
-    color: var(--magenta);
+    color: var(--rosa-claro);
   }
 
   .week-content h3 {
@@ -620,12 +640,14 @@
     font-size: 32px;
     font-weight: normal;
     margin-bottom: 8px;
+    color: var(--crema);
   }
 
   .week-content p {
     font-size: 16px;
     max-width: 740px;
-    opacity: 0.92;
+    opacity: 0.95;
+    color: var(--crema);
   }
 
   /* TESTIMONIOS */
@@ -833,8 +855,8 @@
   }
 
   .price-note {
-    font-size: 14px;
-    opacity: 0.85;
+    font-size: 14.5px;
+    opacity: 0.92;
     display: block;
     margin-bottom: 24px;
   }
@@ -1529,12 +1551,12 @@
   </section>
 
   <!-- RECORRIDO DE LAS 5 SEMANAS -->
-  <section id="recorrido" class="bg-oliva">
+  <section id="recorrido" class="bg-fucsia">
     <div class="container">
       <div class="reveal">
         <span class="kicker">El recorrido</span>
         <h2>Cinco semanas implementando <em>La Firma The Method</em></h2>
-        <p class="lead" style="max-width: 720px;">
+        <p class="lead" style="max-width: 720px; color: var(--crema);">
           Paso a paso, conectamos estrategia, identidad, oferta y comunicación para que vender desde lo orgánico tenga sentido, dirección y continuidad.
         </p>
       </div>
@@ -1655,7 +1677,7 @@
           <span class="program-badge">Acompañamiento 1:1 · 5 Semanas</span>
           <h2>Consultoría de Marca <em>1:1</em></h2>
           <p class="lead">
-            Un proceso cercano y estratégico donde implementamos <strong>La Firma The Method</strong> para construir tu identidad, ordenar tu oferta y hacer que tus contenidos orgánicos vendan tus servicios.
+            Un proceso cercano y estratégico de 5 semanas donde implementamos <strong>La Firma The Method</strong> para construir tu identidad, ordenar tu oferta y hacer que tus contenidos orgánicos vendan tus servicios.
           </p>
         </div>
 
@@ -1668,9 +1690,9 @@
         </ul>
 
         <div class="price-box">
-          <span class="price-label">Siguiente paso</span>
-          <span class="price-amount">1:1 · 5 Semanas</span>
-          <span class="price-note">Cupos limitados para asegurar seguimiento cercano</span>
+          <span class="price-label">Inversión · 5 Semanas 1:1</span>
+          <span class="price-amount">1699 USD</span>
+          <span class="price-note">Facilidad de pago en <strong>2 cuotas</strong> · Cupos limitados</span>
           <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada gratuita <span class="arrow">→</span></a>
           <br>
           <a href="#consulta" class="price-call-link">¿Preferís escribirme primero? Ir al formulario</a>
