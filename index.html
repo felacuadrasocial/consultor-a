@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Consultoría de Marca 1:1 · Multiplicá tus ventas · Fe Lacuadra</title>
+<title>Consultoría 1:1 (5 Semanas) · Multiplicá tus ventas desde tu propia firma · Fe Lacuadra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -15,6 +15,8 @@
     --marron: #54301C;
     --azul: #88ADC8;
     --oliva: #B5B954;
+    --whatsapp: #25D366;
+    --whatsapp-hover: #1EBE5D;
     --serif: 'Instrument Serif', Georgia, serif;
     --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   }
@@ -38,29 +40,69 @@
     overflow-x: hidden;
   }
 
-  /* Navegación */
+  /* BARRA SUPERIOR */
+  .top-bar {
+    background-color: var(--marron);
+    color: var(--crema);
+    padding: 12px 24px;
+    border-bottom: 2px solid var(--magenta);
+  }
+
+  .top-bar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .top-bar .accent {
+    color: var(--oliva);
+  }
+
+  .top-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: var(--whatsapp);
+    color: #111B21;
+    text-decoration: none;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .top-wa-btn:hover {
+    background-color: var(--whatsapp-hover);
+    transform: translateY(-1px);
+  }
+
+  /* NAV */
   header.nav {
     max-width: 1140px;
     margin: 0 auto;
-    padding: 28px 24px;
+    padding: 22px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid rgba(84, 48, 28, 0.14);
-    animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .logo {
     font-family: var(--serif);
-    font-size: 34px;
+    font-size: 32px;
     color: var(--marron);
     text-decoration: none;
     letter-spacing: -0.3px;
-    transition: opacity 0.25s ease;
-  }
-
-  .logo:hover {
-    opacity: 0.8;
   }
 
   .logo em {
@@ -68,68 +110,30 @@
     font-style: italic;
   }
 
-  .nav-links {
-    display: flex;
+  .nav-wa-cta {
+    display: inline-flex;
     align-items: center;
-    gap: 26px;
-  }
-
-  .nav-links a:not(.nav-cta) {
+    gap: 8px;
     text-decoration: none;
-    color: var(--marron);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 0.9px;
     text-transform: uppercase;
-    opacity: 0.85;
-    position: relative;
-    padding-bottom: 4px;
-    transition: opacity 0.2s, color 0.2s;
-  }
-
-  .nav-links a:not(.nav-cta)::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 1.5px;
-    background-color: var(--magenta);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .nav-links a:not(.nav-cta):hover {
-    opacity: 1;
-    color: var(--magenta);
-  }
-
-  .nav-links a:not(.nav-cta):hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
-  .nav-links .nav-cta {
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    background-color: var(--marron);
-    color: var(--crema);
-    padding: 11px 22px;
+    background-color: var(--whatsapp);
+    color: #111B21;
+    border: 1.5px solid var(--marron);
+    padding: 10px 20px;
     border-radius: 999px;
-    transition: background-color 0.25s ease, transform 0.25s ease;
+    box-shadow: 3px 3px 0px var(--marron);
+    transition: all 0.2s ease;
   }
 
-  .nav-links .nav-cta:hover {
-    background-color: var(--magenta);
-    color: var(--crema);
-    transform: translateY(-2px);
+  .nav-wa-cta:hover {
+    background-color: var(--whatsapp-hover);
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px var(--marron);
   }
 
-  /* Contenedores generales */
   .container {
     max-width: 1140px;
     margin: 0 auto;
@@ -137,7 +141,7 @@
   }
 
   section {
-    padding: 92px 0;
+    padding: 90px 0;
   }
 
   .kicker {
@@ -147,23 +151,23 @@
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--magenta);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   h1, h2, h3 {
     font-family: var(--serif);
     font-weight: normal;
-    line-height: 1.05;
+    line-height: 1.04;
   }
 
   h1 {
-    font-size: clamp(46px, 5.8vw, 76px);
-    margin-bottom: 20px;
+    font-size: clamp(44px, 5.2vw, 70px);
+    margin-bottom: 18px;
   }
 
   h2 {
-    font-size: clamp(38px, 4.6vw, 58px);
-    margin-bottom: 24px;
+    font-size: clamp(38px, 4.4vw, 56px);
+    margin-bottom: 20px;
   }
 
   h1 em, h2 em, h3 em {
@@ -172,164 +176,152 @@
   }
 
   p.lead {
-    font-size: clamp(18px, 1.5vw, 21px);
+    font-size: clamp(18px, 1.45vw, 20.5px);
     line-height: 1.62;
     opacity: 0.94;
   }
 
-  .hero-method-claim {
-    font-size: clamp(20px, 2vw, 26px);
-    line-height: 1.3;
-    color: var(--marron);
-    padding: 14px 20px;
-    background-color: var(--rosa-claro);
-    border-left: 3px solid var(--magenta);
-    border-radius: 0 12px 12px 0;
-    margin-bottom: 20px;
-  }
-
-  .hero-sublead {
-    font-size: 16px;
-    line-height: 1.65;
-    opacity: 0.86;
-    margin-top: 14px;
-  }
-
-  .authority-strip {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 22px;
-    padding: 8px 16px;
-    border: 1px solid rgba(84, 48, 28, 0.22);
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    background-color: rgba(255, 255, 255, 0.55);
-  }
-
-  .pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--magenta);
-    display: inline-block;
-    animation: pulseDot 2.2s infinite ease-in-out;
-  }
-
-  /* Botones */
-  .btn {
+  /* BOTÓN VERDE WHATSAPP */
+  .btn-wa {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    background-color: var(--magenta);
-    color: var(--crema);
+    gap: 11px;
+    background-color: var(--whatsapp);
+    color: #111B21;
     text-decoration: none;
-    padding: 18px 36px;
+    padding: 19px 36px;
     border-radius: 999px;
     font-family: var(--sans);
     font-size: 14px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 0.9px;
     text-transform: uppercase;
+    border: 1.5px solid var(--marron);
+    box-shadow: 5px 5px 0px var(--marron);
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
-    border: none;
     cursor: pointer;
   }
 
-  .btn:hover {
-    background-color: var(--marron);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(84, 48, 28, 0.18);
+  .btn-wa:hover {
+    background-color: var(--whatsapp-hover);
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px var(--marron);
   }
 
-  .btn .arrow {
-    display: inline-block;
+  .btn-wa svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .btn-wa .arrow {
     transition: transform 0.25s ease;
   }
 
-  .btn:hover .arrow {
+  .btn-wa:hover .arrow {
     transform: translateX(5px);
   }
 
-  .btn-outline {
-    display: inline-block;
-    background-color: transparent;
-    color: var(--marron);
-    border: 1.5px solid var(--marron);
-    text-decoration: none;
-    padding: 16px 32px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    transition: all 0.25s ease;
-  }
-
-  .btn-outline:hover {
-    background-color: var(--marron);
-    color: var(--crema);
-    transform: translateY(-2px);
+  .btn-subtext {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    opacity: 0.85;
   }
 
   /* HERO */
   .hero {
-    padding: 52px 0 88px;
+    padding: 46px 0 76px;
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 64px;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 54px;
     align-items: center;
   }
 
-  .hero-copy > * {
-    opacity: 0;
-    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background-color: var(--rosa-claro);
+    border: 1.5px solid var(--marron);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
   }
-  .hero-copy > *:nth-child(1) { animation-delay: 0.06s; }
-  .hero-copy > *:nth-child(2) { animation-delay: 0.14s; }
-  .hero-copy > *:nth-child(3) { animation-delay: 0.22s; }
-  .hero-copy > *:nth-child(4) { animation-delay: 0.30s; }
-  .hero-copy > *:nth-child(5) { animation-delay: 0.38s; }
-  .hero-copy > *:nth-child(6) { animation-delay: 0.46s; }
-  .hero-copy > *:nth-child(7) { animation-delay: 0.54s; }
 
-  .hero-actions {
-    margin-top: 32px;
+  .pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--magenta);
+    display: inline-block;
+    animation: pulseDot 2s infinite ease-in-out;
+  }
+
+  .method-claim-pill {
+    display: inline-block;
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--marron);
+    border-left: 5px solid var(--magenta);
+    border-radius: 0 12px 12px 0;
+    padding: 10px 16px;
+    font-size: clamp(16.5px, 1.45vw, 19.5px);
+    margin-bottom: 18px;
+  }
+
+  .hero-pills-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 18px;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .hero-mini-pill {
+    background-color: var(--rosa-claro);
+    border: 1px solid rgba(84, 48, 28, 0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
   }
 
   .hero-photo {
-    opacity: 0;
-    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    position: relative;
   }
 
   .hero-photo img {
     width: 100%;
-    max-width: 440px;
+    max-width: 430px;
     aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: 35% top;
-    border-radius: 12px;
+    border-radius: 14px;
     display: block;
     margin-left: auto;
-    border: 1px solid rgba(84, 48, 28, 0.2);
+    border: 1.5px solid var(--marron);
     box-shadow: 14px 14px 0px var(--marron);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .hero-photo img:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 20px 20px 0px var(--magenta);
+  .hero-photo-tag {
+    position: absolute;
+    bottom: -16px;
+    left: 14px;
+    background-color: var(--oliva);
+    color: var(--marron);
+    border: 1.5px solid var(--marron);
+    border-radius: 14px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 5px 5px 0px var(--marron);
   }
 
-  /* CINTA CONTINUA EDITORIAL */
+  /* CINTA CONTINUA */
   .ticker-ribbon {
     background-color: var(--rosa-claro);
     color: var(--marron);
@@ -339,21 +331,16 @@
     overflow: hidden;
     display: flex;
     user-select: none;
-    position: relative;
   }
 
   .ticker-track {
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    gap: 32px;
-    padding-right: 32px;
+    gap: 30px;
+    padding-right: 30px;
     min-width: 100%;
-    animation: marqueeScroll 32s linear infinite;
-  }
-
-  .ticker-ribbon:hover .ticker-track {
-    animation-play-state: paused;
+    animation: marqueeScroll 30s linear infinite;
   }
 
   .ticker-item {
@@ -361,7 +348,6 @@
     font-size: 25px;
     line-height: 1;
     white-space: nowrap;
-    letter-spacing: 0.2px;
   }
 
   .ticker-item em {
@@ -371,40 +357,29 @@
 
   .ticker-sep {
     color: var(--magenta);
-    font-size: 13px;
-    line-height: 1;
+    font-size: 14px;
   }
 
-  /* Fondos de sección */
+  /* FONDOS */
   .bg-marron {
     background-color: var(--marron);
     color: var(--crema);
   }
+  .bg-marron .kicker { color: var(--oliva); }
+  .bg-marron h2 em { color: var(--rosa-claro); }
 
-  .bg-marron .kicker {
-    color: var(--oliva);
-  }
-
-  .bg-marron h2 em {
-    color: var(--rosa-claro);
+  .bg-rosa {
+    background-color: var(--rosa-claro);
+    color: var(--marron);
+    border-top: 1.5px solid var(--marron);
+    border-bottom: 1.5px solid var(--marron);
   }
 
   .bg-oliva {
     background-color: var(--oliva);
     color: var(--marron);
-  }
-
-  .bg-oliva .kicker {
-    color: var(--marron);
+    border-top: 1.5px solid var(--marron);
     border-bottom: 1.5px solid var(--marron);
-    padding-bottom: 3px;
-  }
-
-  .bg-oliva h2 em {
-    color: var(--marron);
-    text-decoration: underline;
-    text-decoration-color: var(--magenta);
-    text-underline-offset: 6px;
   }
 
   .bg-fucsia {
@@ -414,667 +389,349 @@
     border-bottom: 1.5px solid var(--marron);
   }
 
-  .bg-fucsia .kicker {
-    color: var(--rosa-claro);
-    border-bottom: 1.5px solid var(--rosa-claro);
-    padding-bottom: 3px;
-  }
-
-  .bg-fucsia h2 em {
-    color: var(--rosa-claro);
-    text-decoration: underline;
-    text-decoration-color: var(--crema);
-    text-underline-offset: 6px;
-  }
-
-  .bg-rosa {
-    background-color: var(--rosa-claro);
-    color: var(--marron);
-    border-top: 1.5px solid var(--marron);
-    border-bottom: 1.5px solid var(--marron);
-  }
-
-  /* Manifiesto */
-  .manifesto-box {
-    max-width: 820px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .manifesto-box p {
-    font-size: 19.5px;
-    line-height: 1.68;
-    margin-bottom: 20px;
-  }
-
-  .manifesto-highlight {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 20px 32px;
-    border: 1px solid rgba(250, 245, 237, 0.35);
-    border-radius: 14px;
-    font-family: var(--serif);
-    font-size: clamp(24px, 2.4vw, 32px);
-    line-height: 1.25;
-    color: var(--rosa-claro);
-    transition: border-color 0.3s ease, transform 0.3s ease;
-  }
-
-  .manifesto-highlight:hover {
-    border-color: var(--oliva);
-    transform: scale(1.015);
-  }
-
-  /* Grid de 2 columnas */
-  .two-cols {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    align-items: start;
-  }
-
-  .star-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-top: 24px;
-  }
-
-  .star-list li {
-    padding-left: 28px;
-    position: relative;
-    font-size: 16.5px;
-    line-height: 1.55;
-    transition: transform 0.25s ease;
-  }
-
-  .star-list li:hover {
-    transform: translateX(4px);
-  }
-
-  .star-list li::before {
-    content: "★";
-    position: absolute;
-    left: 0;
-    color: var(--magenta);
-    font-size: 13px;
-    top: 3px;
-    transition: transform 0.3s ease;
-  }
-
-  .star-list li:hover::before {
-    transform: rotate(72deg) scale(1.2);
-  }
-
-  /* LA FIRMA THE METHOD */
-  .method-header {
-    max-width: 860px;
-    margin-bottom: 48px;
-  }
-
-  .method-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background-color: var(--marron);
-    color: var(--rosa-claro);
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    padding: 7px 16px;
-    border-radius: 999px;
-    margin-bottom: 18px;
-  }
-
-  .method-grid {
+  /* 3 PILARES DEL MÉTODO */
+  .pillars-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+    margin-top: 40px;
   }
 
-  .method-card {
-    background-color: var(--crema);
+  .pillar-card {
+    background-color: #FFFFFF;
+    color: var(--marron);
     border: 1.5px solid var(--marron);
-    border-radius: 18px;
-    padding: 32px 28px;
+    border-radius: 20px;
+    padding: 34px 28px;
+    box-shadow: 8px 8px 0px var(--oliva);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 16px;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    gap: 18px;
   }
 
-  .method-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 7px 7px 0px var(--marron);
+  .pillar-card.featured {
+    background-color: var(--rosa-claro);
+    box-shadow: 8px 8px 0px var(--magenta);
   }
 
-  .method-card.card-featured {
-    background-color: var(--marron);
-    color: var(--crema);
-  }
-
-  .method-card.card-featured:hover {
-    box-shadow: 7px 7px 0px var(--magenta);
-  }
-
-  .method-card.card-featured .method-num {
-    color: var(--oliva);
-  }
-
-  .method-card.card-featured h3 {
-    color: var(--rosa-claro);
-  }
-
-  .method-num {
+  .pillar-num {
     font-family: var(--serif);
     font-style: italic;
-    font-size: 24px;
+    font-size: 30px;
     color: var(--magenta);
+    line-height: 1;
     display: block;
     margin-bottom: 6px;
   }
 
-  .method-card h3 {
+  .pillar-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .pillar-card h3 {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+
+  .pillar-card p {
+    font-size: 15.5px;
+    line-height: 1.62;
+  }
+
+  .pillar-note {
+    background-color: var(--crema);
+    color: var(--marron);
+    border: 1.5px solid var(--marron);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  /* CÓMO TRABAJAMOS EN CONSULTORÍA */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 38px;
+  }
+
+  .step-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--marron);
+    border-radius: 20px;
+    padding: 30px 26px;
+    box-shadow: 7px 7px 0px var(--marron);
+  }
+
+  .step-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 32px;
+    color: var(--magenta);
+    display: block;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .step-card h3 {
     font-size: 30px;
     margin-bottom: 10px;
   }
 
-  .method-card p {
+  .step-card p {
     font-size: 15.5px;
-    line-height: 1.62;
-    opacity: 0.92;
+    line-height: 1.6;
   }
 
-  .method-footer-note {
-    margin-top: 36px;
-    padding: 24px 30px;
-    background-color: #FFFFFF;
-    border: 1.5px solid var(--marron);
-    border-radius: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-
-  .method-footer-note p {
-    font-size: 16.5px;
-    max-width: 680px;
-  }
-
-  /* Recorrido de las 5 semanas */
-  .weeks-list {
+  /* TARJETA DE PROGRAMA E INVERSIÓN */
+  .offer-box {
     margin-top: 40px;
-    border-top: 1.5px solid rgba(250, 245, 237, 0.45);
-  }
-
-  .week-item {
+    background-color: var(--marron);
+    color: var(--crema);
+    border: 2px solid var(--marron);
+    border-radius: 22px;
+    padding: 40px 36px;
+    box-shadow: 10px 10px 0px var(--oliva);
     display: grid;
-    grid-template-columns: 170px 1fr;
-    gap: 24px;
-    padding: 32px 14px;
-    border-bottom: 1px solid rgba(250, 245, 237, 0.28);
-    align-items: baseline;
-    border-radius: 10px;
-    transition: background-color 0.28s ease, padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 32px;
+    align-items: center;
   }
 
-  .week-item:hover {
-    background-color: rgba(84, 48, 28, 0.22);
-    padding-left: 24px;
-  }
-
-  .week-num {
-    font-family: var(--serif);
-    font-size: 28px;
-    font-style: italic;
+  .offer-box h3 {
+    font-size: clamp(30px, 3.3vw, 42px);
     color: var(--rosa-claro);
+    margin-bottom: 12px;
   }
 
-  .week-content h3 {
+  .offer-list {
+    list-style: none;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .offer-list li {
+    padding-left: 24px;
+    position: relative;
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+
+  .offer-list li::before {
+    content: "★";
+    position: absolute;
+    left: 0;
+    color: var(--oliva);
+  }
+
+  .price-panel {
+    background-color: var(--rosa-claro);
+    color: var(--marron);
+    border: 2px solid var(--oliva);
+    border-radius: 18px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .price-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 6px;
+  }
+
+  .price-amount {
     font-family: var(--serif);
-    font-size: 32px;
-    font-weight: normal;
+    font-size: 46px;
+    line-height: 1.05;
+    display: block;
     margin-bottom: 8px;
-    color: var(--crema);
   }
 
-  .week-content p {
-    font-size: 16px;
-    max-width: 740px;
-    opacity: 0.95;
-    color: var(--crema);
+  .price-sub {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  /* PARA QUIÉN ES / NO ES */
+  .fit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 36px;
+  }
+
+  .fit-col {
+    border: 1.5px solid var(--marron);
+    border-radius: 20px;
+    padding: 34px 30px;
+  }
+
+  .fit-yes {
+    background-color: #FFFFFF;
+    box-shadow: 8px 8px 0px var(--marron);
+  }
+
+  .fit-no {
+    background-color: var(--rosa-claro);
+    box-shadow: 8px 8px 0px var(--marron);
+  }
+
+  .fit-col h3 {
+    font-size: 32px;
+    margin-bottom: 18px;
+  }
+
+  .fit-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fit-list li {
+    padding-left: 24px;
+    position: relative;
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+
+  .fit-yes .fit-list li::before {
+    content: "★";
+    position: absolute;
+    left: 0;
+    color: var(--magenta);
+  }
+
+  .fit-no .fit-list li::before {
+    content: "×";
+    position: absolute;
+    left: 2px;
+    font-weight: 700;
+    color: var(--marron);
   }
 
   /* TESTIMONIOS */
   .testimonials-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
-    margin-top: 44px;
+    gap: 24px;
+    margin-top: 36px;
   }
 
-  .testimonial-card {
+  .t-card {
     background-color: #FFFFFF;
     border: 1.5px solid var(--marron);
     border-radius: 18px;
-    padding: 38px 34px;
+    padding: 30px 28px;
+    box-shadow: 6px 6px 0px var(--marron);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 24px;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    gap: 18px;
   }
 
-  .testimonial-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 8px 8px 0px var(--marron);
-  }
-
-  .testimonial-card.solido-azul {
-    background-color: var(--azul);
+  .t-badge {
+    display: inline-block;
+    background-color: var(--oliva);
     color: var(--marron);
-    border: 1.5px solid var(--marron);
+    border: 1px solid var(--marron);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
   }
 
-  .testimonial-card.solido-marron {
-    background-color: var(--marron);
-    color: var(--crema);
-    border: 1.5px solid var(--marron);
-  }
-
-  .testimonial-card.solido-marron:hover {
-    box-shadow: 8px 8px 0px var(--oliva);
-  }
-
-  .testimonial-card.solido-marron .testimonial-quote-mark {
-    color: var(--oliva);
-  }
-
-  .testimonial-card.solido-marron .testimonial-author {
-    border-top-color: rgba(250, 245, 237, 0.2);
-  }
-
-  .testimonial-card.solido-marron .testimonial-name {
-    color: var(--crema);
-  }
-
-  .testimonial-card.solido-marron .testimonial-origin {
-    color: var(--rosa-claro);
-  }
-
-  .testimonial-card.solido-azul .testimonial-quote-mark {
-    color: var(--marron);
-  }
-
-  .testimonial-quote-mark {
+  .t-author {
     font-family: var(--serif);
-    font-size: 48px;
-    line-height: 0.8;
-    color: var(--magenta);
+    font-size: 24px;
     display: block;
-    margin-bottom: 14px;
   }
 
-  .testimonial-text {
-    font-size: 16px;
-    line-height: 1.65;
-  }
-
-  .testimonial-author {
-    padding-top: 18px;
-    border-top: 1px solid rgba(84, 48, 28, 0.18);
-  }
-
-  .testimonial-name {
-    font-family: var(--serif);
-    font-size: 25px;
-    color: var(--marron);
-    display: block;
-    line-height: 1.15;
-  }
-
-  .testimonial-origin {
+  .t-place {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--magenta);
-    display: block;
-    margin-top: 4px;
   }
 
-  .testimonial-card.solido-azul .testimonial-origin {
-    color: var(--marron);
-    opacity: 0.85;
-  }
-
-  /* Tarjeta Única del Programa 1:1 */
-  .program-wrapper {
-    max-width: 820px;
-    margin: 0 auto;
-    background-color: var(--crema);
-    color: var(--marron);
-    border-radius: 24px;
-    padding: 56px 48px;
-    border: 2px solid var(--marron);
-    box-shadow: 14px 14px 0px var(--marron);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .program-wrapper:hover {
-    transform: translateY(-4px);
-  }
-
-  .program-header {
-    text-align: center;
-    padding-bottom: 32px;
-    border-bottom: 1px solid rgba(84, 48, 28, 0.18);
-    margin-bottom: 32px;
-  }
-
-  .program-badge {
-    display: inline-block;
-    background-color: var(--marron);
-    color: var(--oliva);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    padding: 7px 16px;
-    border-radius: 999px;
-    margin-bottom: 18px;
-  }
-
-  .program-header h2 {
-    margin-bottom: 14px;
-  }
-
-  .program-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 36px;
-  }
-
-  .program-features li {
-    padding-left: 28px;
-    position: relative;
-    font-size: 16.5px;
-    line-height: 1.55;
-    transition: transform 0.2s ease;
-  }
-
-  .program-features li:hover {
-    transform: translateX(4px);
-  }
-
-  .program-features li::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    color: var(--magenta);
-    font-weight: 700;
-    transition: transform 0.2s ease;
-  }
-
-  .program-features li:hover::before {
-    transform: translateX(3px);
-  }
-
-  .price-box {
-    background-color: var(--marron);
-    color: var(--crema);
-    border-radius: 18px;
-    padding: 36px 28px;
-    text-align: center;
-  }
-
-  .price-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    color: var(--oliva);
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  .price-amount {
-    font-family: var(--serif);
-    font-size: clamp(50px, 6vw, 68px);
-    color: var(--rosa-claro);
-    line-height: 1;
-    display: block;
-    margin-bottom: 10px;
-  }
-
-  .price-note {
-    font-size: 14.5px;
-    opacity: 0.92;
-    display: block;
-    margin-bottom: 24px;
-  }
-
-  .price-box .btn:hover {
-    background-color: var(--oliva);
-    color: var(--marron);
-  }
-
-  .price-call-link {
-    display: inline-block;
-    margin-top: 16px;
-    color: var(--rosa-claro);
-    font-size: 13.5px;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    opacity: 0.9;
-    transition: opacity 0.2s, color 0.2s;
-  }
-
-  .price-call-link:hover {
-    opacity: 1;
-    color: var(--oliva);
-  }
-
-  /* Proceso paso a paso */
-  .process-steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    margin-top: 44px;
-  }
-
-  .step-box {
-    border-top: 2px solid var(--marron);
-    padding-top: 22px;
-    transition: border-color 0.25s ease, transform 0.25s ease;
-  }
-
-  .step-box:hover {
-    border-top-color: var(--magenta);
-    transform: translateY(-3px);
-  }
-
-  .step-box span {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 24px;
-    color: var(--magenta);
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  .step-box h4 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: 28px;
-    margin-bottom: 10px;
-  }
-
-  .step-box p {
-    font-size: 15.5px;
-    opacity: 0.9;
-  }
-
-  /* Banner Llamada Gratuita */
-  .clarity-banner {
-    background-color: var(--rosa-claro);
-    border: 1.5px solid var(--marron);
-    border-radius: 20px;
-    padding: 40px 44px;
-    margin-top: 56px;
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    gap: 32px;
-    align-items: center;
-    box-shadow: 8px 8px 0px var(--marron);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .clarity-banner:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 12px 12px 0px var(--magenta);
-  }
-
-  .clarity-banner h3 {
-    font-size: clamp(30px, 3.2vw, 42px);
-    margin-bottom: 10px;
-  }
-
-  .clarity-banner p {
-    font-size: 16px;
-    opacity: 0.9;
-  }
-
-  .clarity-banner-action {
-    text-align: right;
-  }
-
-  /* Sobre Fe */
+  /* SOBRE FE */
   .about-grid {
     display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 56px;
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 52px;
     align-items: center;
   }
 
   .about-grid img {
     width: 100%;
-    border-radius: 12px;
+    border-radius: 14px;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: center top;
-    border: 1px solid rgba(84, 48, 28, 0.25);
+    border: 1.5px solid var(--marron);
     box-shadow: 12px 12px 0px var(--oliva);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .about-grid img:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 18px 18px 0px var(--rosa-claro);
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 26px;
   }
 
-  /* Formulario de consulta previa */
-  .apply-box {
-    max-width: 720px;
-    margin: 0 auto;
+  .about-stat-box {
     background-color: #FFFFFF;
     border: 1.5px solid var(--marron);
-    border-radius: 24px;
-    padding: 52px 44px;
-    box-shadow: 10px 10px 0px var(--marron);
-  }
-
-  .call-pill-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background-color: var(--rosa-claro);
-    color: var(--marron);
-    border: 1px solid rgba(84, 48, 28, 0.2);
-    padding: 6px 16px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    margin-top: 14px;
-  }
-
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-top: 28px;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .form-group.full {
-    grid-column: 1 / -1;
-  }
-
-  .form-group label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    opacity: 0.85;
-  }
-
-  .form-group input,
-  .form-group textarea {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 10px;
-    border: 1.5px solid rgba(84, 48, 28, 0.28);
-    background-color: var(--crema);
-    color: var(--marron);
-    font-family: var(--sans);
-    font-size: 15px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-  }
-
-  .form-group input:focus,
-  .form-group textarea:focus {
-    border-color: var(--magenta);
-    background-color: #FFFFFF;
-    box-shadow: 0 0 0 3px rgba(186, 77, 153, 0.14);
-  }
-
-  .form-secondary-note {
+    border-radius: 14px;
+    padding: 16px;
     text-align: center;
-    margin-top: 16px;
-    font-size: 13.5px;
-    opacity: 0.82;
   }
 
-  .form-secondary-note a {
+  .stat-num {
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.4vw, 44px);
+    line-height: 1;
     color: var(--magenta);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13.5px;
     font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--marron);
   }
 
   /* FAQ */
   .faq-list {
     max-width: 820px;
-    margin: 32px auto 0;
+    margin: 30px auto 0;
   }
 
   details {
     border-bottom: 1px solid rgba(84, 48, 28, 0.22);
-    padding: 22px 0;
+    padding: 20px 0;
   }
 
   summary {
@@ -1085,69 +742,52 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: color 0.2s ease;
   }
 
-  summary:hover {
-    color: var(--magenta);
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
+  summary::-webkit-details-marker { display: none; }
   summary::after {
     content: "+";
     color: var(--magenta);
     font-family: var(--sans);
     font-size: 22px;
-    transition: transform 0.25s ease;
   }
-
-  details[open] summary::after {
-    content: "−";
-    transform: rotate(180deg);
-  }
-
-  details[open] p {
-    animation: fadeUp 0.35s ease both;
-  }
-
+  details[open] summary::after { content: "−"; }
   details p {
-    margin-top: 14px;
+    margin-top: 12px;
     font-size: 16px;
     line-height: 1.6;
     opacity: 0.92;
+  }
+
+  /* CIERRE */
+  .closing-box {
+    max-width: 820px;
+    margin: 0 auto;
+    background-color: var(--crema);
+    color: var(--marron);
+    border: 2px solid var(--marron);
+    border-radius: 24px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 14px 14px 0px var(--marron);
   }
 
   /* FOOTER */
   footer.site-footer {
     background-color: var(--marron);
     color: var(--crema);
-    padding: 72px 24px 36px;
+    padding: 48px 24px 36px;
+    text-align: center;
     border-top: 4px solid var(--magenta);
-  }
-
-  .footer-inner {
-    max-width: 1140px;
-    margin: 0 auto;
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
-    gap: 48px;
-    padding-bottom: 52px;
-    border-bottom: 1px solid rgba(250, 245, 237, 0.18);
   }
 
   .footer-logo {
     font-family: var(--serif);
-    font-size: 38px;
+    font-size: 36px;
     color: var(--crema);
     text-decoration: none;
     display: inline-block;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   .footer-logo em {
@@ -1155,113 +795,10 @@
     font-style: italic;
   }
 
-  .footer-tagline {
-    font-size: 15px;
-    line-height: 1.6;
-    opacity: 0.85;
-    max-width: 310px;
-    margin-bottom: 20px;
-  }
-
-  .footer-socials {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .footer-socials a {
-    display: inline-block;
-    padding: 7px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(250, 245, 237, 0.4);
-    color: var(--crema);
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    transition: all 0.2s ease;
-  }
-
-  .footer-socials a:hover {
-    background-color: var(--oliva);
-    border-color: var(--oliva);
-    color: var(--marron);
-    transform: translateY(-2px);
-  }
-
-  .footer-col h4 {
-    font-family: var(--serif);
-    font-weight: normal;
-    font-size: 24px;
-    color: var(--oliva);
-    margin-bottom: 18px;
-  }
-
-  .footer-col ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-
-  .footer-col ul a {
-    color: var(--crema);
-    text-decoration: none;
-    font-size: 14.5px;
-    opacity: 0.84;
-    transition: opacity 0.2s, color 0.2s, transform 0.2s;
-    display: inline-block;
-  }
-
-  .footer-col ul a:hover {
-    opacity: 1;
-    color: var(--rosa-claro);
-    transform: translateX(3px);
-  }
-
-  .footer-contact-text {
-    font-size: 14.5px;
-    line-height: 1.6;
-    opacity: 0.85;
-    margin-bottom: 16px;
-  }
-
-  .footer-wa-link {
-    display: inline-block;
-    background-color: var(--magenta);
-    color: var(--crema);
-    text-decoration: none;
-    padding: 11px 20px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    transition: background-color 0.2s, transform 0.2s;
-  }
-
-  .footer-wa-link:hover {
-    background-color: var(--oliva);
-    color: var(--marron);
-    transform: translateY(-2px);
-  }
-
-  .footer-bottom {
-    padding-top: 28px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-size: 13px;
-    opacity: 0.72;
-  }
-
-  .footer-credit-wrap {
-    margin-top: 24px;
-    display: flex;
-    justify-content: center;
+  .footer-copy {
+    font-size: 13.5px;
+    opacity: 0.78;
+    margin-bottom: 22px;
   }
 
   .fela-credit-pill {
@@ -1278,55 +815,14 @@
     font-weight: 500;
     line-height: 1.2;
     text-decoration: none;
-    transition: transform 0.2s ease, border-color 0.2s ease;
   }
 
-  .fela-credit-pill:hover {
-    transform: translateY(-2px);
-    border-color: var(--magenta);
-  }
-
-  .fela-credit-heart {
-    color: var(--magenta);
-    font-size: 13px;
-    line-height: 1;
-  }
-
-  .fela-credit-brand {
-    color: var(--magenta);
-    font-weight: 700;
-  }
-
-  /* REVELADO AL SCROLL */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .reveal-delay-1 { transition-delay: 0.08s; }
-  .reveal-delay-2 { transition-delay: 0.16s; }
-  .reveal-delay-3 { transition-delay: 0.24s; }
-  .reveal-delay-4 { transition-delay: 0.32s; }
+  .fela-credit-heart { color: var(--magenta); }
+  .fela-credit-brand { color: var(--magenta); font-weight: 700; }
 
   @keyframes marqueeScroll {
     0% { transform: translateX(0); }
     100% { transform: translateX(-100%); }
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-14px); }
-    to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes pulseDot {
@@ -1334,593 +830,434 @@
     50% { transform: scale(1.45); opacity: 0.6; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+  @media (max-width: 900px) {
+    .pillars-grid, .steps-grid, .fit-grid, .testimonials-grid, .about-grid, .offer-box {
+      grid-template-columns: 1fr;
     }
-    .reveal { opacity: 1; transform: none; }
+    .hero { grid-template-columns: 1fr; gap: 36px; }
+    .hero-photo img { margin: 0 auto; }
+    .closing-box { padding: 34px 20px; }
   }
 
-  @media (max-width: 860px) {
-    .nav-links a:not(.nav-cta) { display: none; }
-    .hero, .two-cols, .testimonials-grid, .process-steps, .about-grid, .clarity-banner, .method-grid {
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-    .clarity-banner { padding: 32px 24px; }
-    .clarity-banner-action { text-align: left; }
-    .week-item { grid-template-columns: 1fr; gap: 6px; }
-    .hero-photo img { margin: 0 auto; }
-    .program-wrapper { padding: 36px 24px; }
-    .form-grid { grid-template-columns: 1fr; }
-    .apply-box { padding: 36px 24px; }
-    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
-    .footer-bottom { flex-direction: column; text-align: center; }
-    .ticker-item { font-size: 21px; }
+  @media (max-width: 520px) {
+    .about-stats { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-  <!-- Navegación -->
+  <!-- BARRA SUPERIOR -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>★ CONSULTORÍA 1:1 · <span class="accent">5 SEMANAS · USD 2.699</span> · CUPOS LIMITADOS</span>
+      <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="top-wa-btn">
+        Aplicar por WhatsApp →
+      </a>
+    </div>
+  </div>
+
+  <!-- NAV -->
   <header class="nav">
     <a href="https://felacuadra.com" class="logo">Fe <em>Lacuadra</em></a>
-    <nav class="nav-links">
-      <a href="#metodo">La Firma The Method</a>
-      <a href="#recorrido">El proceso</a>
-      <a href="#testimonios">Historias</a>
-      <a href="#programa">Qué incluye</a>
-      <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="nav-cta">Agendar llamada</a>
-    </nav>
+    <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="nav-wa-cta">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+      Hablar por WhatsApp
+    </a>
   </header>
 
-  <!-- HERO (AL PRINCIPIO) -->
+  <!-- HERO -->
   <div class="container">
     <div class="hero">
-      <div class="hero-copy">
-        <span class="kicker">Consultoría de Marca 1:1 · 5 Semanas</span>
-        <div class="hero-method-claim">𝑳𝒂 𝑭𝒊𝒓𝒎𝒂 𝑻𝒉𝒆 𝑴𝒆𝒕𝒉𝒐𝒅: Tu firma para multiplicar ventas en orgánico.</div>
-        <h1>Multiplicá las ventas de tus servicios desde tu <em>propia firma</em> en orgánico</h1>
-        <p class="lead">
-          Unimos dirección creativa, intención estratégica y oferta clara para que tu marca atraiga clientes alineados, genere confianza real y <strong>multiplique tus ventas</strong> desde lo orgánico —sin depender de algoritmos ni audiencias masivas.
-        </p>
-        <p class="hero-sublead">
-          Cinco semanas de trabajo 1:1 mano a mano para ordenar tu firma, tu hilo conductor y tu camino de compra y ver avances concretos en tus ventas.
-        </p>
-        <div class="authority-strip">
+      <div>
+        <div class="live-badge">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>+7 años haciéndolo</span>
-          <span>·</span>
-          <span>Founder @fela__co</span>
+          <span>Consultoría intensiva · 5 semanas · 1:1</span>
         </div>
-        <div class="hero-actions">
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada gratuita <span class="arrow">→</span></a>
-          <a href="#metodo" class="btn-outline">Conocer el método</a>
+
+        <div class="method-claim-pill">
+          𝑳𝒂 𝑭𝒊𝒓𝒎𝒂 𝑻𝒉𝒆 𝑴𝒆𝒕𝒉𝒐𝒅: Influencia + Firma + Servicios High Ticket
+        </div>
+
+        <h1>Multiplicá las ventas de tus servicios desde tu <em>propia firma</em></h1>
+
+        <p class="lead">
+          Un proceso intensivo de <strong>5 semanas</strong> con <strong>1 call por semana</strong> y <strong>consultoría por WhatsApp de lunes a viernes</strong> para crear el marketing orgánico de tu marca y multiplicar ventas —sin depender de una audiencia masiva.
+        </p>
+
+        <div class="hero-pills-row">
+          <span class="hero-mini-pill">★ 5 semanas · 1:1</span>
+          <span class="hero-mini-pill">★ 1 call por semana</span>
+          <span class="hero-mini-pill">★ WhatsApp Lun a Vie</span>
+          <span class="hero-mini-pill">★ Inversión: USD 2.699</span>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+            Aplicar a las 5 semanas <span class="arrow">→</span>
+          </a>
+          <span class="btn-subtext">Escribime por WhatsApp para coordinar y revisar disponibilidad.</span>
         </div>
       </div>
+
       <div class="hero-photo">
-        <img src="foto-hero.jpg" alt="Fe Lacuadra · Consultoría de Marca 1:1">
+        <img src="foto-hero.png" alt="Fe Lacuadra · Consultoría 1:1 de 5 Semanas">
+        <div class="hero-photo-tag">★ Lic. en Comunicación Social · Founder @fela__co</div>
       </div>
     </div>
   </div>
 
-  <!-- CINTA EDITORIAL CONTINUA -->
-  <div class="ticker-ribbon" aria-label="Pilares de la consultoría">
+  <!-- CINTA CONTINUA -->
+  <div class="ticker-ribbon" aria-hidden="true">
     <div class="ticker-track">
-      <span class="ticker-item">𝑳𝒂 𝑭𝒊𝒓𝒎𝒂 𝑻𝒉𝒆 𝑴𝒆𝒕𝒉𝒐𝒅: Multiplicá tus ventas en orgánico.</span>
+      <span class="ticker-item">Influencia · Firma · <em>Servicios High Ticket</em></span>
       <span class="ticker-sep">★</span>
-      <span class="ticker-item">Ventas orgánicas sostenidas</span>
+      <span class="ticker-item">5 Semanas · <em>1 Call por Semana</em></span>
       <span class="ticker-sep">★</span>
-      <span class="ticker-item"><em>Oferta</em> y camino de compra</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Dirección creativa 1:1</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Llamada gratuita de <em>30 min</em></span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Cupos limitados</span>
+      <span class="ticker-item">WhatsApp Lun a Vie · <em>USD 2.699</em></span>
       <span class="ticker-sep">★</span>
     </div>
-    <div class="ticker-track" aria-hidden="true">
-      <span class="ticker-item">𝑳𝒂 𝑭𝒊𝒓𝒎𝒂 𝑻𝒉𝒆 𝑴𝒆𝒕𝒉𝒐𝒅: Multiplicá tus ventas en orgánico.</span>
+    <div class="ticker-track">
+      <span class="ticker-item">Influencia · Firma · <em>Servicios High Ticket</em></span>
       <span class="ticker-sep">★</span>
-      <span class="ticker-item">Ventas orgánicas sostenidas</span>
+      <span class="ticker-item">5 Semanas · <em>1 Call por Semana</em></span>
       <span class="ticker-sep">★</span>
-      <span class="ticker-item"><em>Oferta</em> y camino de compra</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Dirección creativa 1:1</span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Llamada gratuita de <em>30 min</em></span>
-      <span class="ticker-sep">★</span>
-      <span class="ticker-item">Cupos limitados</span>
+      <span class="ticker-item">WhatsApp Lun a Vie · <em>USD 2.699</em></span>
       <span class="ticker-sep">★</span>
     </div>
   </div>
 
-  <!-- MANIFIESTO -->
+  <!-- LOS 3 PILARES DEL MÉTODO -->
   <section class="bg-marron">
     <div class="container">
-      <div class="manifesto-box reveal">
-        <span class="kicker">Lo que nadie te cuenta de multiplicar ventas</span>
-        <h2>Una firma con criterio atrae; la <em>confianza e influencia real</em> multiplican ventas</h2>
-        <p>
-          Muchas veces te dicen que no hace falta tener influencia para vender tus servicios. Pero la influencia sí es parte de multiplicar ventas: no se trata de que te sigan millones ni de hablar a cámara si no querés, sino de volverte referente de tus propios servicios y de tu visión del mundo.
+      <div style="max-width: 780px;">
+        <span class="kicker">Cómo se crea el marketing orgánico</span>
+        <h2>Tres pilares para <em>multiplicar ventas</em> desde tu firma</h2>
+        <p class="lead">
+          Durante las 5 semanas bajamos estos tres pilares a tu negocio real para que vender en orgánico sea claro, coherente y rentable:
         </p>
-        <p>
-          Cuando hay <strong>intención estratégica y dirección creativa</strong>, cada punto de tu marca queda conectado y cada pieza de comunicación está pensada para que tus contenidos orgánicos multipliquen ventas y sostengan el flujo de caja de tu negocio.
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div>
+            <span class="pillar-num">01</span>
+            <span class="pillar-tag">Pilar uno</span>
+            <h3>Influencia</h3>
+            <p>
+              Construir confianza y criterio propio para que las personas correctas conecten con tu mirada y confíen en vos antes de contratar.
+            </p>
+          </div>
+          <div class="pillar-note">
+            Sin perseguir algoritmos ni depender de tener miles de seguidores.
+          </div>
+        </div>
+
+        <div class="pillar-card featured">
+          <div>
+            <span class="pillar-num">02</span>
+            <span class="pillar-tag">Pilar dos</span>
+            <h3>Firma</h3>
+            <p>
+              Definir una identidad propia y reconocible que haga que tu marca se sienta única y te elijan por tu sello, no por precio.
+            </p>
+          </div>
+          <div class="pillar-note">
+            Tu marca se distingue y se sostiene en el tiempo con dirección propia.
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <span class="pillar-num">03</span>
+            <span class="pillar-tag">Pilar tres</span>
+            <h3>Servicios High Ticket</h3>
+            <p>
+              Estructurar propuestas de alto valor y un camino de compra claro para multiplicar ventas con agenda libre y mayor margen.
+            </p>
+          </div>
+          <div class="pillar-note">
+            Menos desgaste vendiendo volumen, más profundidad y rentabilidad.
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 44px;">
+        <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+          Quiero trabajar esto en mi marca <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO Y PROGRAMA -->
+  <section class="bg-rosa">
+    <div class="container">
+      <div style="max-width: 780px;">
+        <span class="kicker">Dinámica de las 5 semanas</span>
+        <h2>Foco, criterio y <em>acompañamiento cercano</em></h2>
+        <p class="lead">
+          Cinco semanas pensadas para avanzar con velocidad y dirección real sobre tu firma, tu oferta high ticket y tu venta orgánica:
         </p>
-        <div class="manifesto-highlight">
-          «Influencia no es que te sigan muchos. Es que quienes lo hagan conecten con vos, confíen en tu criterio y elijan tus servicios.»
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <h3>1 call estratégica por semana</h3>
+          <p>
+            Cinco encuentros en vivo para tomar decisiones clave, ordenar tu firma, estructurar tu propuesta high ticket y revisar avances.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <h3>WhatsApp de lunes a viernes</h3>
+          <p>
+            Consultoría y feedback directo de lunes a viernes mientras implementás, para destrabar dudas y ajustar tu mensaje a tiempo real.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <h3>Sistema listo para vender</h3>
+          <p>
+            Salís con una dirección clara, oferta alineada y un camino de compra orgánico listo para multiplicar ventas sin saturarte.
+          </p>
+        </div>
+      </div>
+
+      <div class="offer-box">
+        <div>
+          <span class="kicker" style="color: var(--oliva); margin-bottom: 8px;">Formato del programa</span>
+          <h3>Consultoría 1:1 · 5 Semanas</h3>
+          <p style="font-size: 15.5px; line-height: 1.6; opacity: 0.92;">
+            Un espacio de consultoría estratégica de lunes a viernes y revisión semanal para que no avances sola ni pierdas tiempo probando a ciegas.
+          </p>
+          <ul class="offer-list">
+            <li>5 semanas de trabajo intensivo 1:1 conmigo.</li>
+            <li>1 call semanal en vivo (5 calls en total).</li>
+            <li>Consultoría por WhatsApp de lunes a viernes para feedback y dudas estratégicas.</li>
+            <li>Enfoque en influencia, firma y servicios high ticket en orgánico.</li>
+          </ul>
+        </div>
+
+        <div class="price-panel">
+          <span class="price-label">Inversión</span>
+          <span class="price-amount">USD 2.699</span>
+          <span class="price-sub">Programa completo de 5 semanas</span>
+          <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn-wa" style="width: 100%; padding: 16px 24px;">
+            Aplicar ahora <span class="arrow">→</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PARA QUIÉN ES -->
-  <section>
+  <!-- PARA QUIÉN ES / NO ES -->
+  <section class="bg-oliva">
     <div class="container">
-      <div class="two-cols">
-        <div class="reveal">
-          <span class="kicker">¿Es para vos?</span>
-          <h2>Esta consultoría 1:1 es para vos si...</h2>
-          <p class="lead" style="margin-top: 16px;">
-            Cinco semanas mano a mano para dejar de publicar suelto y multiplicar las ventas de tus servicios desde tu propia firma.
-          </p>
+      <div style="max-width: 760px;">
+        <span class="kicker" style="color: var(--marron); border-bottom: 1.5px solid var(--marron); padding-bottom: 3px;">Antes de aplicar</span>
+        <h2>¿Esta consultoría es para vos?</h2>
+      </div>
+
+      <div class="fit-grid">
+        <div class="fit-col fit-yes">
+          <h3>Es para vos si…</h3>
+          <ul class="fit-list">
+            <li>Ya ofrecés servicios, mentorías o consultoría y querés multiplicar tus ventas en orgánico desde tu firma.</li>
+            <li>Querés estructurar servicios high ticket y vender con mayor claridad, criterio y margen.</li>
+            <li>Valorás tener feedback de lunes a viernes y 1 call semanal para avanzar con foco en 5 semanas.</li>
+            <li>Buscás un negocio rentable con agenda libre y un ritmo más relajado.</li>
+          </ul>
         </div>
-        <div class="reveal reveal-delay-1">
-          <ul class="star-list">
-            <li>Sabés muchísimo de lo que hacés y tenés servicios activos, pero querés multiplicar tus ventas en orgánico sin depender de fórmulas genéricas ni de correr detrás de tendencias.</li>
-            <li>Subís contenido y recibís buena recepción, pero sentís que falta un hilo conductor y un camino de compra claro para convertir más y mejor.</li>
-            <li>Querés vender desde tu propia firma y un universo de marca con dirección creativa para que la gente entre a tu perfil, confíe en tu mirada y quiera contratar tus servicios.</li>
-            <li>Buscás una mirada externa, estrategia y acompañamiento cercano para que tus ventas orgánicas crezcan con coherencia, estética y calma.</li>
+
+        <div class="fit-col fit-no">
+          <h3>No es para vos si…</h3>
+          <ul class="fit-list">
+            <li>Buscás atajos rápidos o crecimiento viral sin trabajar tu propuesta de valor.</li>
+            <li>Esperás que te armen el contenido o ejecuten piezas en lugar de tomar decisiones estratégicas.</li>
+            <li>No tenés disponibilidad para implementar entre semana lo que vamos definiendo.</li>
+            <li>Preferís vender a bajo ticket con alto volumen y agenda saturada.</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- LA FIRMA THE METHOD -->
-  <section id="metodo" class="bg-rosa">
-    <div class="container">
-      <div class="method-header reveal">
-        <span class="method-badge">★ El corazón de la consultoría 1:1</span>
-        <h2><em>La Firma</em> The Method</h2>
-        <p class="lead">
-          En esta consultoría 1:1 trabajamos adentro de tu negocio con mi método propio para multiplicar ventas en orgánico: un sistema donde identidad, dirección creativa, comunicación y oferta trabajan juntas.
-        </p>
-      </div>
-
-      <div class="method-grid">
-        <div class="method-card reveal">
-          <div>
-            <span class="method-num">Pilar 01</span>
-            <h3>Personalidad</h3>
-            <p>Bajamos tu mirada propia, tu criterio y tu forma real de trabajar para que tu voz sea inconfundible en tu rubro y genere confianza desde el inicio.</p>
-          </div>
-        </div>
-
-        <div class="method-card reveal reveal-delay-1">
-          <div>
-            <span class="method-num">Pilar 02</span>
-            <h3>Concepto</h3>
-            <p>Definimos la idea central que ordena tu propuesta de valor, para que quede claro por qué elegirte a vos y multiplicar el deseo por tus servicios.</p>
-          </div>
-        </div>
-
-        <div class="method-card reveal reveal-delay-2">
-          <div>
-            <span class="method-num">Pilar 03</span>
-            <h3>Atmósfera</h3>
-            <p>Diseñamos el universo visual, el tono y la sensibilidad estética que envuelven tu marca y elevan la percepción de valor de lo que ofrecés.</p>
-          </div>
-        </div>
-
-        <div class="method-card reveal">
-          <div>
-            <span class="method-num">Pilar 04</span>
-            <h3>Casa Creativa</h3>
-            <p>Ordenamos tus canales y puntos de contacto como una casa creativa viva: un espacio propio donde quienes llegan entienden tu mundo y quieren avanzar.</p>
-          </div>
-        </div>
-
-        <div class="method-card reveal reveal-delay-1">
-          <div>
-            <span class="method-num">Pilar 05</span>
-            <h3>Hilo Conductor</h3>
-            <p>Conectamos tus contenidos orgánicos entre sí para que cada publicación construya influencia real, abra conversaciones y sostenga el impulso hacia la venta.</p>
-          </div>
-        </div>
-
-        <div class="method-card card-featured reveal reveal-delay-2">
-          <div>
-            <span class="method-num">Pilar 06 · Multiplicar ventas</span>
-            <h3>Oferta de servicios y camino de compra</h3>
-            <p>Ordenamos cómo presentás tus servicios y cuál es el recorrido natural que lleva a quien te lee a confiar y cerrar ventas en orgánico.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="method-footer-note reveal">
-        <p>
-          <strong>Todo aplicado 1:1 a tu marca:</strong> no te llevás teoría suelta, sino <strong>La Firma The Method</strong> bajado pieza por pieza a tus servicios para multiplicar tus ventas en orgánico.
-        </p>
-        <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Multiplicar mis ventas <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- RECORRIDO DE LAS 5 SEMANAS -->
-  <section id="recorrido" class="bg-fucsia">
-    <div class="container">
-      <div class="reveal">
-        <span class="kicker">El recorrido</span>
-        <h2>Cinco semanas implementando <em>La Firma The Method</em></h2>
-        <p class="lead" style="max-width: 720px; color: var(--crema);">
-          Paso a paso, conectamos estrategia, identidad, oferta y comunicación para multiplicar tus ventas orgánicas con dirección y continuidad.
-        </p>
-      </div>
-
-      <div class="weeks-list">
-        <div class="week-item reveal">
-          <div class="week-num">Semana 01</div>
-          <div class="week-content">
-            <h3>Diagnóstico, intención y foco en ventas</h3>
-            <p>Revisamos tu punto de partida, qué ya tenés a favor, qué frena la multiplicación de ventas en orgánico y definimos el rumbo estratégico de tu marca y tus servicios.</p>
-          </div>
-        </div>
-
-        <div class="week-item reveal reveal-delay-1">
-          <div class="week-num">Semana 02</div>
-          <div class="week-content">
-            <h3>Personalidad y Concepto</h3>
-            <p>Damos forma a tu mirada propia, tu propuesta de valor y el concepto central que te diferencia para que te elijan con claridad y convicción.</p>
-          </div>
-        </div>
-
-        <div class="week-item reveal reveal-delay-2">
-          <div class="week-num">Semana 03</div>
-          <div class="week-content">
-            <h3>Atmósfera y Casa Creativa</h3>
-            <p>Alineamos estética, tono, universo visual y piezas clave para que tu casa creativa respalde el nivel de tus servicios y genere confianza antes de hablar.</p>
-          </div>
-        </div>
-
-        <div class="week-item reveal reveal-delay-3">
-          <div class="week-num">Semana 04</div>
-          <div class="week-content">
-            <h3>Hilo Conductor y contenidos orgánicos</h3>
-            <p>Ordenamos tus mensajes y formatos para que cada publicación sume hacia el vínculo, la influencia real y la conversión constante en orgánico.</p>
-          </div>
-        </div>
-
-        <div class="week-item reveal reveal-delay-4">
-          <div class="week-num">Semana 05</div>
-          <div class="week-content">
-            <h3>Oferta de servicios, camino de compra y activación</h3>
-            <p>Ordenamos cómo presentás tus servicios y trazamos el recorrido natural para multiplicar ventas con claridad y sin fricción.</p>
-          </div>
-        </div>
+      <div style="text-align: center; margin-top: 38px;">
+        <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+          Escribime por WhatsApp <span class="arrow">→</span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- TESTIMONIOS -->
-  <section id="testimonios">
+  <section>
     <div class="container">
-      <div class="reveal">
-        <span class="kicker">Historias reales</span>
-        <h2>Lo que pasa cuando hay <em>dirección</em></h2>
+      <div style="max-width: 760px;">
+        <span class="kicker">Casos reales</span>
+        <h2>Lo que pasa cuando hay <em>dirección y firma</em></h2>
       </div>
 
       <div class="testimonials-grid">
-        <article class="testimonial-card reveal">
+        <article class="t-card">
           <div>
-            <span class="testimonial-quote-mark" aria-hidden="true">“</span>
-            <p class="testimonial-text">
-              Ya no siento estrés y ansiedad al crear contenido, ni tampoco necesidad de subir de forma diaria sin sentido… los días que estuve desaparecida me agendaron clases.
+            <span class="t-badge">★ Agotó todos los cupos en su lanzamiento</span>
+            <p>
+              “¡El cambio fue brutal! Pasé de no saber cómo vender mi propuesta a agotar todos los cupos en el primer lanzamiento que armamos. La gente me escribe diciendo lo increíble que se ve todo. Tener tu guía me da una paz gigante.”
             </p>
           </div>
-          <div class="testimonial-author">
-            <span class="testimonial-name">Alejandra Araujo</span>
-            <span class="testimonial-origin">Desde Panamá</span>
+          <div>
+            <span class="t-author">Pilar García</span>
+            <span class="t-place">Argentina</span>
           </div>
         </article>
 
-        <article class="testimonial-card solido-azul reveal reveal-delay-1">
+        <article class="t-card">
           <div>
-            <span class="testimonial-quote-mark" aria-hidden="true">“</span>
-            <p class="testimonial-text">
-              Gracias por acompañarme en uno de los procesos más bonitos de mi vida. Ha sido liberador, con muchos “ahá moments”, y sanador. Cada sesión ha sido preciosa, y tu delicadeza y profesionalidad ha sido una caricia para mi alma emprendedora. Gracias por la paciencia, el sostén y la comprensión tan sutil que tienes. Te mando un abrazo grande desde España, ¡esto es sólo el comienzo!
+            <span class="t-badge">★ Agendó clases sin publicar todos los días</span>
+            <p>
+              “Ya no siento estrés y ansiedad al crear contenido, ni tampoco necesidad de subir de forma diaria sin sentido… los días que estuve desaparecida me agendaron clases.”
             </p>
           </div>
-          <div class="testimonial-author">
-            <span class="testimonial-name">Bárbara Gutierrez Rodriguez</span>
-            <span class="testimonial-origin">Desde España</span>
+          <div>
+            <span class="t-author">Alejandra Araujo</span>
+            <span class="t-place">Panamá</span>
           </div>
         </article>
 
-        <article class="testimonial-card solido-marron reveal reveal-delay-2">
+        <article class="t-card">
           <div>
-            <span class="testimonial-quote-mark" aria-hidden="true">“</span>
-            <p class="testimonial-text">
-              ¡Ay, Ferni! Te escribo rapidito para decirte que estoy súper feliz de haber renovado para esta nueva etapa juntas. Es que de verdad ¡el cambio fue brutal! Pasé de no saber cómo vender mi propuesta a agotar todos los cupos en el primer lanzamiento que armamos. La gente me escribe diciendo lo increíble que se ve todo. Tener tu guía para lo que se viene me da una paz gigante. ¡Súper lista para seguir rompiéndola juntas! Un abrazo enorme.
+            <span class="t-badge">★ Claridad de marca y proceso transformador</span>
+            <p>
+              “Gracias por acompañarme en uno de los procesos más bonitos de mi vida. Ha sido liberador, con muchos “ahá moments”. Tu delicadeza y profesionalidad ha sido una caricia para mi alma emprendedora.”
             </p>
           </div>
-          <div class="testimonial-author">
-            <span class="testimonial-name">Pilar García</span>
-            <span class="testimonial-origin">Desde Argentina</span>
+          <div>
+            <span class="t-author">Bárbara Gutierrez Rodriguez</span>
+            <span class="t-place">España</span>
           </div>
         </article>
 
-        <article class="testimonial-card reveal reveal-delay-3">
+        <article class="t-card">
           <div>
-            <span class="testimonial-quote-mark" aria-hidden="true">“</span>
-            <p class="testimonial-text">
-              Qué valioso es habitar espacios que te recuerdan que eso que sueñas, eso que deseas y visualizas para tu vida, realmente es posible para ti. Agradecida por acompañarme hace más de 2 años en espacios que no solo impulsan tu negocio, sino que también nutren el alma, la espiritualidad y la creatividad. Gracias por ser fiel a tu esencia, por compartir tu arte y por ayudarme a encontrar mi propia voz y mi manera de liderar desde la conciencia, la autenticidad y el corazón.
+            <span class="t-badge">★ Voz propia y crecimiento sostenido</span>
+            <p>
+              “Agradecida por acompañarme hace más de 2 años en espacios que no solo impulsan tu negocio, sino que también nutren la creatividad. Gracias por ayudarme a encontrar mi propia voz y mi manera de liderar.”
             </p>
           </div>
-          <div class="testimonial-author">
-            <span class="testimonial-name">Valentina Vásquez</span>
-            <span class="testimonial-origin">Desde Chile</span>
+          <div>
+            <span class="t-author">Valentina Vásquez</span>
+            <span class="t-place">Chile</span>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- PROGRAMA 1:1 -->
-  <section id="programa" class="bg-marron">
-    <div class="container">
-      <div class="program-wrapper reveal">
-        <div class="program-header">
-          <span class="program-badge">Acompañamiento 1:1 · 5 Semanas</span>
-          <h2>Consultoría de Marca <em>1:1</em></h2>
-          <p class="lead">
-            Un proceso cercano y estratégico de 5 semanas donde implementamos <strong>La Firma The Method</strong> para construir tu identidad, ordenar tu oferta y <strong>multiplicar las ventas</strong> de tus servicios en orgánico.
-          </p>
-        </div>
-
-        <ul class="program-features">
-          <li><strong>5 semanas de trabajo 1:1</strong> aplicando <em>La Firma The Method</em> con intención estratégica y dirección creativa enfocada en multiplicar ventas.</li>
-          <li><strong>Personalidad, Concepto y Atmósfera</strong> definidos a medida para destacar desde tu propia firma sin sonar genérica.</li>
-          <li><strong>Diseño de tu Casa Creativa y tu Hilo Conductor</strong> para que tus contenidos orgánicos generen confianza, cercanía y conversión real.</li>
-          <li><strong>Oferta de servicios y camino de compra</strong> ordenados para que quien te lee entienda tu propuesta y avance hacia la contratación.</li>
-          <li><strong>Acompañamiento directo</strong> para ajustar piezas, sostener el ritmo y aplicar todo con claridad en tu negocio.</li>
-        </ul>
-
-        <div class="price-box">
-          <span class="price-label">Inversión · 5 Semanas 1:1</span>
-          <span class="price-amount">2699 USD</span>
-          <span class="price-note">Facilidad de pago en <strong>2 cuotas</strong> · Cupos limitados</span>
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada gratuita <span class="arrow">→</span></a>
-          <br>
-          <a href="#consulta" class="price-call-link">¿Preferís escribirme primero? Ir al formulario</a>
-        </div>
-      </div>
-
-      <!-- CÓMO FUNCIONA -->
-      <div style="margin-top: 84px; color: var(--crema);" class="reveal">
-        <span class="kicker">Cómo empezamos</span>
-        <h2 style="color: var(--crema);">Simple, claro y <em>sin vueltas</em></h2>
-
-        <div class="process-steps" style="border-color: rgba(250, 245, 237, 0.25);">
-          <div class="step-box" style="border-top-color: var(--oliva);">
-            <span>01</span>
-            <h4>Agendás tu llamada</h4>
-            <p>Elegís un horario en la llamada gratuita de 30 minutos para conocernos y contarme en qué momento están hoy tus servicios y tus ventas.</p>
-          </div>
-          <div class="step-box" style="border-top-color: var(--oliva);">
-            <span>02</span>
-            <h4>Revisamos tu panorama</h4>
-            <p>Miramos qué está funcionando, qué frena la multiplicación de ventas en orgánico y cómo aplicaría <em>La Firma The Method</em> en tu caso.</p>
-          </div>
-          <div class="step-box" style="border-top-color: var(--oliva);">
-            <span>03</span>
-            <h4>Arrancamos las 5 semanas</h4>
-            <p>Si ambas vemos que encaja, definimos fechas y empezamos a trabajar mano a mano en tu firma para escalar tus resultados.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- BANNER LLAMADA -->
-      <div class="clarity-banner reveal" style="color: var(--marron);">
-        <div>
-          <span class="kicker" style="margin-bottom: 8px;">Conversación 1:1 · 30 min</span>
-          <h3>¿Dudas sobre si es el momento indicado?</h3>
-          <p>Hablemos en una llamada gratuita de 30 minutos para revisar tu caso y ver cómo podemos multiplicar tus ventas orgánicas.</p>
-        </div>
-        <div class="clarity-banner-action">
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada <span class="arrow">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SOBRE MÍ -->
-  <section id="sobre-mi">
+  <!-- SOBRE FE -->
+  <section class="bg-rosa">
     <div class="container">
       <div class="about-grid">
-        <div class="reveal">
-          <img src="foto-sobre-mi.jpg" alt="Fe Lacuadra · Fundadora de FeLa & Co.">
+        <div>
+          <img src="foto-sobre-mi.jpg" alt="Fe Lacuadra · Lic. en Comunicación Social y Consultora de Marca">
         </div>
-        <div class="reveal reveal-delay-1">
+        <div>
           <span class="kicker">Sobre mí</span>
-          <h2>Soy Fe Lacuadra, estratega de marca y <em>fundadora de FeLa &amp; Co.</em></h2>
-          <p class="lead" style="margin-top: 16px;">
-            Hace más de 7 años acompaño a personas y proyectos a construir marcas con identidad, criterio y dirección creativa que multiplican ventas y se sostienen en el tiempo.
+          <h2>Soy Fe Lacuadra, lic. en Comunicación Social y <em>consultora de marca</em></h2>
+          <p class="lead" style="margin-top: 14px;">
+            Hace más de 10 años que vivo y trabajo en el mundo online, y más de 7 años acompañando a mujeres y proyectos a construir una marca con identidad, criterio y ventas reales en orgánico.
           </p>
-          <p style="margin-top: 18px; font-size: 16px; line-height: 1.68;">
-            De todo ese recorrido nació <strong>La Firma The Method</strong>: mi forma de unir estrategia, oferta y sensibilidad estética para que multiplicar las ventas de tus servicios desde lo orgánico no dependa de gritar más fuerte ni de copiar moldes ajenos, sino de construir una firma reconocible y cercana.
+          <p style="margin-top: 16px; font-size: 16px; line-height: 1.68;">
+            Hoy vivo relajada, con la agenda libre y margen para decirle que sí a lo que quiero —ese estilo de vida en el que muchos piensan que soy desocupada y heredera, pero que en realidad es el resultado de unir <strong>influencia, firma y servicios high ticket</strong> con dirección creativa.
           </p>
-          <div class="hero-actions">
-            <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada gratuita <span class="arrow">→</span></a>
+
+          <div class="about-stats">
+            <div class="about-stat-box">
+              <span class="stat-num">+10 años</span>
+              <span class="stat-label">En el mundo online</span>
+            </div>
+            <div class="about-stat-box">
+              <span class="stat-num">+600 clientas</span>
+              <span class="stat-label">De todo el mundo</span>
+            </div>
+            <div class="about-stat-box">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Marketing orgánico</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 26px;">
+            <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn-wa">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+              Consultar disponibilidad <span class="arrow">→</span>
+            </a>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FORMULARIO DE CONSULTA -->
-  <section id="consulta" class="bg-oliva">
-    <div class="container">
-      <div class="apply-box reveal">
-        <span class="kicker">Contacto directo</span>
-        <h2>Contame sobre tu marca y tus servicios</h2>
-        <p style="font-size: 16px; opacity: 0.9;">
-          Si querés adelantarme un poco de tu proyecto antes de agendar o tenés una consulta puntual sobre cómo multiplicar tus ventas, dejame tus datos acá.
-        </p>
-        <div class="call-pill-badge">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Llamada gratuita de 30 min disponible</span>
-        </div>
-
-        <form class="form-grid" onsubmit="event.preventDefault(); alert('¡Gracias por escribirme! Recibí tu consulta y nos ponemos en contacto pronto.');">
-          <div class="form-group">
-            <label for="nombre">Nombre</label>
-            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="tunombre@ejemplo.com" required>
-          </div>
-          <div class="form-group full">
-            <label for="marca">Instagram o web de tu marca</label>
-            <input id="marca" name="marca" type="text" placeholder="@tumarca o https://...">
-          </div>
-          <div class="form-group full">
-            <label for="mensaje">¿Qué servicios ofrecés y cómo querés multiplicar tus ventas?</label>
-            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Contame brevemente qué hacés hoy y qué buscás lograr en estas 5 semanas..." required></textarea>
-          </div>
-          <div class="form-group full" style="margin-top: 8px;">
-            <button type="submit" class="btn" style="width: 100%;">Enviar consulta <span class="arrow">→</span></button>
-          </div>
-        </form>
-
-        <p class="form-secondary-note">
-          ¿Preferís ir directo al horario? <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">Agendá tu llamada gratuita de 30 min acá</a>.
-        </p>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq">
+  <section>
     <div class="container">
-      <div class="reveal" style="text-align: center; max-width: 680px; margin: 0 auto;">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto;">
         <span class="kicker">Preguntas frecuentes</span>
-        <h2>Lo que suelen <em>preguntar</em></h2>
+        <h2>Lo que más me <em>preguntan</em></h2>
       </div>
 
       <div class="faq-list">
-        <details class="reveal">
-          <summary>¿Necesito tener muchísimos seguidores para multiplicar ventas en orgánico?</summary>
-          <p>No. Lo más importante para multiplicar ventas orgánicas de servicios es la conexión, la claridad de tu propuesta, tu hilo conductor y la confianza que genera tu marca en las personas correctas —no el tamaño de la audiencia.</p>
+        <details>
+          <summary>¿Cómo funciona la consultoría por WhatsApp de lunes a viernes?</summary>
+          <p>De lunes a viernes tenés un canal directo conmigo para hacer consultas estratégicas, compartir avances y pedir feedback sobre tu firma, tu oferta o tus piezas de venta dentro de los días hábiles del programa.</p>
         </details>
 
-        <details class="reveal">
-          <summary>¿Tengo que hablar a cámara o hacer trends para vender?</summary>
-          <p>Para nada. Trabajamos desde tu propia firma y tu forma natural de comunicarte, usando recursos y formatos que encajen con vos y con tu negocio.</p>
+        <details>
+          <summary>¿Cómo se coordinan las calls semanales?</summary>
+          <p>Durante las 5 semanas tenemos 1 call por semana en vivo (5 encuentros en total) para bajar decisiones, ordenar prioridades y revisar el progreso de tu marca.</p>
         </details>
 
-        <details class="reveal">
-          <summary>¿Cómo aplicamos La Firma The Method durante las 5 semanas?</summary>
-          <p>Es un proceso 1:1 cercano y práctico donde trabajamos semana a semana cada pilar —Personalidad, Concepto, Atmósfera, Casa Creativa, Hilo Conductor y Oferta de servicios y camino de compra— directamente sobre tu marca para multiplicar ventas.</p>
+        <details>
+          <summary>¿Cuál es la inversión y cómo me postulo?</summary>
+          <p>La inversión por las 5 semanas completas es de USD 2.699. Escribime por WhatsApp para revisar si encaja con tu momento actual y coordinar tu inicio.</p>
         </details>
+      </div>
+    </div>
+  </section>
 
-        <details class="reveal">
-          <summary>¿Qué pasa en la llamada gratuita de 30 minutos?</summary>
-          <p>Conversamos sobre tu situación actual, qué estás buscando lograr con tus servicios y vemos si esta consultoría 1:1 de 5 semanas es el paso adecuado para multiplicar tus ventas hoy.</p>
-        </details>
+  <!-- CIERRE -->
+  <section class="bg-fucsia">
+    <div class="container">
+      <div class="closing-box">
+        <span class="kicker">Siguiente paso</span>
+        <h2>5 semanas para darle <em>firma propia</em> y multiplicar tus ventas.</h2>
+        <p class="lead" style="max-width: 600px; margin: 14px auto 28px;">
+          Escribime por WhatsApp para evaluar juntas tu marca, tus servicios y cómo llevarlos al siguiente nivel en orgánico.
+        </p>
+
+        <a href="https://chat.whatsapp.com/EaREV5osWoq6ibkRXaUJSr?s=cl&p=i&iam=2" target="_blank" rel="noopener" class="btn-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+          Hablar por WhatsApp <span class="arrow">→</span>
+        </a>
+        <span class="btn-subtext">5 semanas · 1 call/semana · WhatsApp Lun a Vie · USD 2.699</span>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-grid">
-        <div>
-          <a href="https://felacuadra.com" class="footer-logo">Fe <em>Lacuadra</em></a>
-          <p class="footer-tagline">
-            Estrategia de marca, dirección creativa y contenidos orgánicos con propósito para multiplicar las ventas de tus servicios desde tu propia firma.
-          </p>
-          <div class="footer-socials">
-            <a href="https://instagram.com/felacuadra" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://instagram.com/fela__co" target="_blank" rel="noopener">@fela__co</a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h4>Navegación</h4>
-          <ul>
-            <li><a href="#metodo">La Firma The Method</a></li>
-            <li><a href="#recorrido">El proceso</a></li>
-            <li><a href="#testimonios">Historias</a></li>
-            <li><a href="#programa">Qué incluye</a></li>
-            <li><a href="#sobre-mi">Sobre mí</a></li>
-            <li><a href="#faq">Preguntas frecuentes</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Empezar</h4>
-          <ul>
-            <li><a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener">Llamada gratuita (30 min)</a></li>
-            <li><a href="#consulta">Enviar una consulta</a></li>
-            <li><a href="https://felacuadra.com">Sitio principal</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Conversamos</h4>
-          <p class="footer-contact-text">
-            ¿Querés ver si encaja con tu momento actual? Reservá un espacio directo en agenda.
-          </p>
-          <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="footer-wa-link">Agendar llamada →</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Fe Lacuadra. Todos los derechos reservados.</span>
-        <span>Hecho con estrategia y dirección creativa</span>
-      </div>
-
-      <div class="footer-credit-wrap">
-        <a href="https://felacuadra.com" class="fela-credit-pill">
-          <span>Desarrollado con</span>
-          <span class="fela-credit-heart" aria-hidden="true">♥</span>
-          <span>por</span>
-          <span class="fela-credit-brand">FeLa &amp; Co.</span>
-        </a>
-      </div>
-    </div>
+    <a href="https://felacuadra.com" class="footer-logo">Fe <em>Lacuadra</em></a>
+    <p class="footer-copy">© 2026 Fe Lacuadra · Todos los derechos reservados.</p>
+    <a href="https://felacuadra.com" class="fela-credit-pill">
+      <span>Desarrollado con</span>
+      <span class="fela-credit-heart" aria-hidden="true">♥</span>
+      <span>por</span>
+      <span class="fela-credit-brand">FeLa &amp; Co.</span>
+    </a>
   </footer>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const revealEls = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12 }
-        );
-        revealEls.forEach(function (el) {
-          observer.observe(el);
-        });
-      } else {
-        revealEls.forEach(function (el) {
-          el.classList.add("is-visible");
-        });
-      }
-    });
-  </script>
 </body>
 </html>
