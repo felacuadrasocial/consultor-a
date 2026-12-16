@@ -177,15 +177,20 @@
     opacity: 0.94;
   }
 
-  .hero-method-claim {
-    font-size: clamp(19px, 1.85vw, 24px);
-    line-height: 1.3;
+  .hero-brand-headline {
+    font-family: var(--serif);
+    font-size: clamp(40px, 4.8vw, 64px);
+    line-height: 1.02;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
     color: var(--marron);
-    padding: 14px 20px;
-    background-color: var(--rosa-claro);
-    border-left: 3px solid var(--magenta);
-    border-radius: 0 12px 12px 0;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+  }
+
+  .hero-brand-headline em {
+    color: var(--magenta);
+    font-style: italic;
+    font-weight: normal;
   }
 
   .hero-sublead {
@@ -1295,45 +1300,6 @@
     opacity: 0.72;
   }
 
-  .footer-credit-wrap {
-    margin-top: 24px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .fela-credit-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background-color: var(--crema);
-    color: var(--marron);
-    border: 1.5px solid #E7DADF;
-    border-radius: 999px;
-    padding: 8px 18px;
-    font-family: var(--sans);
-    font-size: 13.5px;
-    font-weight: 500;
-    line-height: 1.2;
-    text-decoration: none;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-
-  .fela-credit-pill:hover {
-    transform: translateY(-2px);
-    border-color: var(--magenta);
-  }
-
-  .fela-credit-heart {
-    color: var(--magenta);
-    font-size: 13px;
-    line-height: 1;
-  }
-
-  .fela-credit-brand {
-    color: var(--magenta);
-    font-weight: 700;
-  }
-
   /* REVELADO AL SCROLL */
   .reveal {
     opacity: 0;
@@ -1417,20 +1383,17 @@
   <div class="container">
     <div class="hero">
       <div class="hero-copy">
-        <span class="kicker">Signature Brand, Free Life · Consultoría LA FIRMA · 3 Meses</span>
-        <div class="hero-method-claim">La Firma The Method: Influencia + Firma + Servicios High Ticket · Sesiones cada quince días</div>
+        <div class="hero-brand-headline">SIGNATURE BRAND, <em>FREE LIFE</em></div>
         <h1>Escalá tus ventas high ticket desde el contenido orgánico mientras vivís <em>relajada</em></h1>
         <p class="lead">
           Querés vender bien, cobrar lo que vale y no vivir pegada a la pantalla. No es magia ni pasa de la noche a la mañana: es ordenar cómo vendés, qué mostrás y qué te hace única uniendo influencia, firma y estructura.
         </p>
         <p class="hero-sublead">
-          Me entusiasma ver a mujeres talentosas con tiempo y dinero disponible gracias a crear y vender sus servicios profesionales en internet —con dirección creativa y estrategia mano a mano durante 3 meses, con sesiones cada quince días.
+          Me entusiasma ver a mujeres talentosas con tiempo y dinero disponible gracias a crear y vender sus servicios profesionales en internet —con dirección creativa y estrategia mano a mano durante 3 meses (sesiones cada quince días en VIP 1:1 y reuniones semanales en Comunidad VIP · Inner Circle).
         </p>
         <div class="authority-strip">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span>Desde el 2015 · +7 años haciéndolo</span>
-          <span>·</span>
-          <span>Founder @fela__co</span>
         </div>
         <div class="hero-actions">
           <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada gratuita <span class="arrow">→</span></a>
@@ -1452,9 +1415,9 @@
       <span class="ticker-sep">★</span>
       <span class="ticker-item">Tiempo y dinero en manos de <em>mujeres</em></span>
       <span class="ticker-sep">★</span>
-      <span class="ticker-item">3 Meses · Sesiones <em>cada quince días</em></span>
+      <span class="ticker-item">VIP 1:1 <em>cada quince días</em></span>
       <span class="ticker-sep">★</span>
-      <span class="ticker-item">VIP (1:1) &amp; <em>Comunidad VIP · Inner Circle</em></span>
+      <span class="ticker-item">Inner Circle · <em>Reuniones semanales</em></span>
       <span class="ticker-sep">★</span>
       <span class="ticker-item">Influencia · Firma · <em>Servicios High Ticket</em></span>
       <span class="ticker-sep">★</span>
@@ -1466,9 +1429,9 @@
       <span class="ticker-sep">★</span>
       <span class="ticker-item">Tiempo y dinero en manos de <em>mujeres</em></span>
       <span class="ticker-sep">★</span>
-      <span class="ticker-item">3 Meses · Sesiones <em>cada quince días</em></span>
+      <span class="ticker-item">VIP 1:1 <em>cada quince días</em></span>
       <span class="ticker-sep">★</span>
-      <span class="ticker-item">VIP (1:1) &amp; <em>Comunidad VIP · Inner Circle</em></span>
+      <span class="ticker-item">Inner Circle · <em>Reuniones semanales</em></span>
       <span class="ticker-sep">★</span>
       <span class="ticker-item">Influencia · Firma · <em>Servicios High Ticket</em></span>
       <span class="ticker-sep">★</span>
@@ -1485,7 +1448,7 @@
           Me entusiasma ver a mujeres talentosas con tiempo y dinero disponible gracias a crear y vender sus servicios profesionales en internet. Vender bien, cobrar lo que vale y no vivir pegada a la pantalla no ocurre por casualidad ni por correr detrás del algoritmo: ocurre cuando unís deseo con criterio y estructura.
         </p>
         <p>
-          No es magia ni pasa de la noche a la mañana. Cuando articulás <strong>influencia</strong>, <strong>firma</strong> y <strong>servicios high ticket</strong> en un proceso de 3 meses con sesiones cada quince días, escalar ventas desde el contenido orgánico y vivir relajada van de la mano.
+          No es magia ni pasa de la noche a la mañana. Cuando articulás <strong>influencia</strong>, <strong>firma</strong> y <strong>servicios high ticket</strong> en un proceso de 3 meses, escalar ventas desde el contenido orgánico y vivir relajada van de la mano.
         </p>
         <div class="manifesto-highlight">
           «No es magia ni pasa de la noche a la mañana: es ordenar cómo vendés, qué mostrás y qué te hace única para tener tiempo y dinero en tus manos.»
@@ -1502,7 +1465,7 @@
           <span class="kicker">¿Es para vos?</span>
           <h2>Este proceso de 3 meses es para vos si...</h2>
           <p class="lead" style="margin-top: 16px;">
-            Tres meses con <strong>sesiones cada quince días</strong> dentro de <strong>Consultoría LA FIRMA</strong> para dejar de publicar suelto, cobrar lo que vale tu trabajo y escalar en orgánico sin vivir pegada a la pantalla.
+            Tres meses dentro de <strong>Consultoría LA FIRMA</strong> —con <strong>sesiones cada quince días</strong> en el <strong>VIP 1:1</strong> y <strong>reuniones semanales</strong> en <strong>Comunidad VIP · Inner Circle</strong>— para dejar de publicar suelto, cobrar lo que vale tu trabajo y escalar en orgánico sin vivir pegada a la pantalla.
           </p>
         </div>
         <div class="reveal reveal-delay-1">
@@ -1524,7 +1487,7 @@
         <span class="method-badge">★ Base del marketing orgánico · La Firma The Method</span>
         <h2>Tres pilares para <em>escalar high ticket</em> desde tu firma</h2>
         <p class="lead">
-          El contenido orgánico que convierte no es cuestión de volumen, sino de ordenar cómo vendés, qué mostrás y qué te hace única. En 3 meses —con sesiones cada quince días— bajamos estos tres pilares a tu negocio:
+          El contenido orgánico que convierte no es cuestión de volumen, sino de ordenar cómo vendés, qué mostrás y qué te hace única. En 3 meses bajamos estos tres pilares a tu negocio:
         </p>
       </div>
 
@@ -1556,21 +1519,21 @@
 
       <div class="method-footer-note reveal">
         <p>
-          <strong>Todo aplicado a tu marca durante 3 meses (sesiones cada quince días):</strong> no te llevás teoría suelta, sino <strong>influencia, firma y servicios high ticket</strong> bajados pieza por pieza para escalar en orgánico con calma.
+          <strong>Todo aplicado a tu marca durante 3 meses:</strong> no te llevás teoría suelta, sino <strong>influencia, firma y servicios high ticket</strong> bajados pieza por pieza para escalar en orgánico con calma.
         </p>
         <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada gratuita <span class="arrow">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- RECORRIDO DE LOS 3 MESES (SESIONES CADA QUINCE DÍAS) -->
+  <!-- RECORRIDO DE LOS 3 MESES -->
   <section id="recorrido" class="bg-fucsia">
     <div class="container">
       <div class="reveal">
-        <span class="kicker">3 Meses · Sesiones cada quince días</span>
+        <span class="kicker">3 Meses · VIP cada quince días · Inner Circle semanal</span>
         <h2>Tres meses implementando <em>La Firma The Method</em></h2>
         <p class="lead" style="max-width: 740px; color: var(--crema);">
-          No es magia ni pasa de la noche a la mañana: durante 3 meses, con <strong>sesiones cada quince días</strong> para implementar sin apuro entre encuentro y encuentro, ordenamos cómo vendés, qué mostrás y qué te hace única.
+          No es magia ni pasa de la noche a la mañana: durante 3 meses —con <strong>sesiones cada quince días</strong> en el VIP 1:1 y <strong>reuniones semanales</strong> en Comunidad VIP · Inner Circle— ordenamos cómo vendés, qué mostrás y qué te hace única.
         </p>
       </div>
 
@@ -1611,7 +1574,7 @@
           <div class="week-num">Mes 03 · Quincenas 5 y 6</div>
           <div class="week-content">
             <h3>Escala, consolidación y vida relajada</h3>
-            <p>Ajustamos piezas en marcha durante el tercer mes —con sesiones cada quince días— para consolidar ventas high ticket, tiempo libre y dinero disponible en tus manos.</p>
+            <p>Ajustamos piezas en marcha durante el tercer mes para consolidar ventas high ticket, tiempo libre y dinero disponible en tus manos.</p>
           </div>
         </div>
       </div>
@@ -1686,10 +1649,10 @@
   <section id="programa" class="bg-marron">
     <div class="container">
       <div class="programs-intro reveal">
-        <span class="kicker">3 Meses · Sesiones cada quince días</span>
+        <span class="kicker">3 Meses · Consultoría LA FIRMA</span>
         <h2>Elegí tu nivel de acompañamiento en <em>Consultoría LA FIRMA</em></h2>
         <p class="lead">
-          Ambos caminos duran <strong>3 meses</strong> con <strong>sesiones cada quince días</strong> y aplican <em>La Firma The Method</em> bajo la filosofía <strong>Signature Brand, Free Life</strong>: elegí la profundidad <strong>VIP (1:1)</strong> o la cercanía grupal de <strong>Comunidad VIP · Inner Circle</strong>.
+          Ambos caminos duran <strong>3 meses</strong> y aplican <em>La Firma The Method</em> bajo la filosofía <strong>Signature Brand, Free Life</strong>: elegí la profundidad <strong>VIP (1:1)</strong> con sesiones cada quince días o la cercanía grupal de <strong>Comunidad VIP · Inner Circle</strong> con reuniones semanales.
         </p>
       </div>
 
@@ -1698,7 +1661,7 @@
         <div class="program-wrapper reveal">
           <div>
             <div class="program-header">
-              <span class="program-badge">VIP · 1:1 · 3 Meses</span>
+              <span class="program-badge">VIP · 1:1 · 3 Meses · Cada quince días</span>
               <h3>VIP <em>Personalizado 1:1</em></h3>
               <p class="lead">
                 Acompañamiento individual y a medida para elevar tu firma, estructurar tus servicios high ticket y escalar tus ventas desde el contenido orgánico mientras vivís relajada.
@@ -1728,24 +1691,24 @@
         <div class="program-wrapper card-inner-circle reveal reveal-delay-1">
           <div>
             <div class="program-header">
-              <span class="program-badge">Comunidad VIP · Grupal · 3 Meses</span>
+              <span class="program-badge">Comunidad VIP · Grupal · 3 Meses · Semanal</span>
               <h3>Comunidad VIP · <em>Inner Circle</em></h3>
               <p class="lead">
-                La opción grupal de <strong>Inner Circle</strong> para mujeres que quieren construir su <em>Signature Brand, Free Life</em>, escalar en orgánico y rodearse de pares en movimiento.
+                La opción grupal de <strong>Inner Circle</strong> con <strong>reuniones semanales</strong> para mujeres que quieren construir su <em>Signature Brand, Free Life</em>, escalar en orgánico y rodearse de pares en movimiento.
               </p>
             </div>
 
             <ul class="program-features">
               <li><strong>3 meses dentro de Comunidad VIP (Inner Circle)</strong> implementando <em>La Firma The Method</em> paso a paso.</li>
-              <li><strong>Sesiones grupales cada quince días</strong> (6 encuentros en vivo) de estrategia, influencia, firma y revisión colectiva.</li>
+              <li><strong>Reuniones semanales</strong> en vivo de estrategia, influencia, firma, revisión y dirección colectiva.</li>
               <li><strong>Influencia, Firma y Servicios High Ticket</strong> bajados a la práctica para vender bien y cobrar lo que vale.</li>
               <li><strong>Espacio grupal de intercambio y sostén</strong> con mujeres que buscan tiempo y dinero disponible en sus manos.</li>
-              <li><strong>Acompañamiento continuo</strong> entre sesiones quincenales para sostener el ritmo y escalar con relajación.</li>
+              <li><strong>Ritmo semanal constante</strong> para sostener la implementación y escalar con relajación.</li>
             </ul>
           </div>
 
           <div class="price-box">
-            <span class="price-label">Modalidad Grupal · 3 Meses · Quincenal</span>
+            <span class="price-label">Modalidad Grupal · 3 Meses · Reuniones semanales</span>
             <span class="price-amount">Comunidad VIP</span>
             <span class="price-note">Inner Circle · Cupos limitados por grupo</span>
             <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Sumarme / Consultar Inner Circle <span class="arrow">→</span></a>
@@ -1769,12 +1732,12 @@
           <div class="step-box" style="border-top-color: var(--oliva);">
             <span>02</span>
             <h4>Definimos VIP (1:1) o Comunidad VIP</h4>
-            <p>Miramos qué está frenando tu escala en orgánico y definimos si te conviene más el acompañamiento <strong>VIP (1:1)</strong> o <strong>Comunidad VIP · Inner Circle</strong>.</p>
+            <p>Miramos qué está frenando tu escala en orgánico y definimos si te conviene más el acompañamiento <strong>VIP (1:1)</strong> cada quince días o <strong>Comunidad VIP · Inner Circle</strong> con reuniones semanales.</p>
           </div>
           <div class="step-box" style="border-top-color: var(--oliva);">
             <span>03</span>
             <h4>Arrancamos los 3 meses</h4>
-            <p>Empezamos nuestro recorrido de 3 meses con <strong>sesiones cada quince días</strong> para construir tu <em>Signature Brand, Free Life</em> y escalar tus ventas high ticket.</p>
+            <p>Empezamos nuestro recorrido de 3 meses para construir tu <em>Signature Brand, Free Life</em> y escalar tus ventas high ticket.</p>
           </div>
         </div>
       </div>
@@ -1828,7 +1791,7 @@
         </p>
         <div class="call-pill-badge">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>3 Meses · Sesiones cada quince días · Llamada gratuita de 30 min</span>
+          <span>3 Meses · Llamada gratuita de 30 min</span>
         </div>
 
         <form class="form-grid" onsubmit="event.preventDefault(); alert('¡Gracias por escribirme! Recibí tu consulta y nos ponemos en contacto pronto.');">
@@ -1847,8 +1810,8 @@
           <div class="form-group">
             <label for="modalidad">Modalidad de interés</label>
             <select id="modalidad" name="modalidad">
-              <option value="VIP (1:1)">VIP (1:1) · 3 meses · Quincenal</option>
-              <option value="Comunidad VIP · Inner Circle">Comunidad VIP · Inner Circle · 3 meses · Quincenal</option>
+              <option value="VIP (1:1)">VIP (1:1) · 3 meses · Cada quince días</option>
+              <option value="Comunidad VIP · Inner Circle">Comunidad VIP · Inner Circle · 3 meses · Reuniones semanales</option>
               <option value="A definir en llamada">Aún no decido, quiero orientación</option>
             </select>
           </div>
@@ -1879,17 +1842,17 @@
       <div class="faq-list">
         <details class="reveal">
           <summary>¿Cuál es la diferencia entre VIP (1:1) y Comunidad VIP · Inner Circle?</summary>
-          <p>Ambos procesos duran <strong>3 meses</strong> con <strong>sesiones cada quince días</strong> bajo <em>La Firma The Method</em>. La opción <strong>VIP (1:1)</strong> es personalizada uno a uno enfocada exclusivamente en tu marca, mientras que <strong>Comunidad VIP · Inner Circle</strong> es la modalidad grupal para avanzar junto a otras mujeres en el mismo camino.</p>
+          <p>Ambos procesos duran <strong>3 meses</strong> bajo <em>La Firma The Method</em>. La opción <strong>VIP (1:1)</strong> es personalizada uno a uno con <strong>sesiones cada quince días</strong> enfocada exclusivamente en tu marca, mientras que <strong>Comunidad VIP · Inner Circle</strong> es la modalidad grupal con <strong>reuniones semanales</strong> para avanzar junto a otras mujeres en el mismo camino.</p>
         </details>
 
         <details class="reveal">
-          <summary>¿Por qué las sesiones son cada quince días durante 3 meses?</summary>
-          <p>Porque ordenar cómo vendés, qué mostrás y qué te hace única —y construir tu <em>Signature Brand, Free Life</em>— requiere tiempo real para implementar entre encuentro y encuentro sin vivir pegada a la pantalla.</p>
+          <summary>¿Cómo funciona el ritmo de sesiones en VIP (1:1) y en Inner Circle?</summary>
+          <p>En <strong>VIP (1:1)</strong> tenemos sesiones cada quince días durante los 3 meses para trabajar a fondo y con calma sobre tu negocio. En <strong>Comunidad VIP · Inner Circle</strong> tenés reuniones semanales en grupo para sostener el impulso, revisar avances y afinar tu <em>Signature Brand, Free Life</em>.</p>
         </details>
 
         <details class="reveal">
           <summary>¿Cómo funciona la consultoría por WhatsApp de lunes a viernes?</summary>
-          <p>Durante el proceso tenés consultoría directa por WhatsApp de lunes a viernes para resolver dudas estratégicas, compartir avances y recibir feedback sobre tu influencia, tu firma y tus servicios high ticket.</p>
+          <p>En el acompañamiento VIP tenés consultoría directa por WhatsApp de lunes a viernes para resolver dudas estratégicas, compartir avances y recibir feedback sobre tu influencia, tu firma y tus servicios high ticket.</p>
         </details>
 
         <details class="reveal">
@@ -1907,11 +1870,10 @@
         <div>
           <a href="https://felacuadra.com" class="footer-logo">Fe <em>Lacuadra</em></a>
           <p class="footer-tagline">
-            Signature Brand, Free Life. Lic. en Comunicación Social y consultora de marca · Influencia, firma y servicios high ticket en 3 meses (sesiones cada quince días).
+            Signature Brand, Free Life. Lic. en Comunicación Social y consultora de marca · Influencia, firma y servicios high ticket en 3 meses.
           </p>
           <div class="footer-socials">
             <a href="https://instagram.com/felacuadra" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://instagram.com/fela__co" target="_blank" rel="noopener">@fela__co</a>
           </div>
         </div>
 
@@ -1947,16 +1909,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 Fe Lacuadra. Todos los derechos reservados.</span>
-        <span>Signature Brand, Free Life · Dirección creativa y estrategia</span>
-      </div>
-
-      <div class="footer-credit-wrap">
-        <a href="https://felacuadra.com" class="fela-credit-pill">
-          <span>Desarrollado con</span>
-          <span class="fela-credit-heart" aria-hidden="true">♥</span>
-          <span>por</span>
-          <span class="fela-credit-brand">FeLa &amp; Co.</span>
-        </a>
+        <span>Signature Brand, Free Life</span>
       </div>
     </div>
   </footer>
