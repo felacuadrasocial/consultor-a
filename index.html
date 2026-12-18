@@ -193,13 +193,6 @@
     font-weight: normal;
   }
 
-  .hero-sublead {
-    font-size: 16px;
-    line-height: 1.65;
-    opacity: 0.88;
-    margin-top: 14px;
-  }
-
   .authority-strip {
     display: inline-flex;
     align-items: center;
@@ -284,7 +277,7 @@
 
   /* HERO */
   .hero {
-    padding: 52px 0 88px;
+    padding: 52px 0 44px;
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     gap: 64px;
@@ -300,7 +293,6 @@
   .hero-copy > *:nth-child(3) { animation-delay: 0.22s; }
   .hero-copy > *:nth-child(4) { animation-delay: 0.30s; }
   .hero-copy > *:nth-child(5) { animation-delay: 0.38s; }
-  .hero-copy > *:nth-child(6) { animation-delay: 0.46s; }
 
   .hero-actions {
     margin-top: 32px;
@@ -332,6 +324,109 @@
   .hero-photo img:hover {
     transform: translate(-4px, -4px);
     box-shadow: 20px 20px 0px var(--magenta);
+  }
+
+  /* SELECTOR RÁPIDO ARRIBA: VIP 1:1 / MASTERMIND */
+  .top-picker {
+    padding: 0 0 64px;
+    animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+
+  .top-picker-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--marron);
+    opacity: 0.8;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .top-picker-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .picker-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--marron);
+    border-radius: 18px;
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 6px 6px 0px var(--marron);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .picker-card.picker-mastermind {
+    background-color: var(--rosa-claro);
+    box-shadow: 6px 6px 0px var(--magenta);
+  }
+
+  .picker-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 9px 9px 0px var(--magenta);
+  }
+
+  .picker-meta {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .picker-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.05;
+    color: var(--marron);
+    display: block;
+  }
+
+  .picker-title em {
+    color: var(--magenta);
+    font-style: italic;
+  }
+
+  .picker-sub {
+    font-size: 13.5px;
+    opacity: 0.88;
+    margin-top: 6px;
+    display: block;
+  }
+
+  .picker-btn {
+    flex-shrink: 0;
+    text-decoration: none;
+    background-color: var(--marron);
+    color: var(--crema);
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .picker-card.picker-mastermind .picker-btn {
+    background-color: var(--magenta);
+  }
+
+  .picker-btn:hover {
+    background-color: var(--oliva);
+    color: var(--marron);
+    transform: translateY(-1px);
   }
 
   /* CINTA CONTINUA EDITORIAL */
@@ -512,7 +607,7 @@
     transform: rotate(72deg) scale(1.2);
   }
 
-  /* LA FIRMA THE METHOD (3 PILARES EN WEB) */
+  /* LA FIRMA THE METHOD */
   .method-header {
     max-width: 860px;
     margin-bottom: 48px;
@@ -611,7 +706,7 @@
     max-width: 680px;
   }
 
-  /* Recorrido de las etapas (3 meses · sesiones cada quince días) */
+  /* Recorrido de los 3 meses */
   .weeks-list {
     margin-top: 40px;
     border-top: 1.5px solid rgba(250, 245, 237, 0.45);
@@ -1347,10 +1442,11 @@
 
   @media (max-width: 860px) {
     .nav-links a:not(.nav-cta) { display: none; }
-    .hero, .two-cols, .testimonials-grid, .process-steps, .about-grid, .clarity-banner, .method-grid, .programs-grid {
+    .hero, .top-picker-grid, .two-cols, .testimonials-grid, .process-steps, .about-grid, .clarity-banner, .method-grid, .programs-grid {
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: 24px;
     }
+    .picker-card { flex-direction: column; align-items: flex-start; }
     .clarity-banner { padding: 32px 24px; }
     .clarity-banner-action { text-align: left; }
     .week-item { grid-template-columns: 1fr; gap: 6px; }
@@ -1398,6 +1494,33 @@
       </div>
       <div class="hero-photo">
         <img src="foto-hero.jpg" alt="Fe Lacuadra · Signature Brand, Free Life · Consultoría LA FIRMA">
+      </div>
+    </div>
+
+    <!-- SELECTOR RÁPIDO ARRIBA -->
+    <div class="top-picker" aria-label="Elegí tu modalidad">
+      <div class="top-picker-label">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Elegí por dónde empezar</span>
+      </div>
+      <div class="top-picker-grid">
+        <div class="picker-card">
+          <div>
+            <span class="picker-meta">Privado 1:1 · Inicio a coordinar</span>
+            <span class="picker-title">VIP <em>LA FIRMA</em></span>
+            <span class="picker-sub">Sesiones cada 15 días · Días y horarios según disponibilidad</span>
+          </div>
+          <a href="#card-vip" class="picker-btn" data-select-modality="VIP LA FIRMA">Elegir VIP 1:1 →</a>
+        </div>
+
+        <div class="picker-card picker-mastermind">
+          <div>
+            <span class="picker-meta">Grupo en curso · Próximo en febrero</span>
+            <span class="picker-title">MASTERMIND <em>LA FIRMA</em></span>
+            <span class="picker-sub">Reuniones semanales · Precio especial activo ahora</span>
+          </div>
+          <a href="#card-mastermind" class="picker-btn" data-select-modality="MASTERMIND LA FIRMA">Elegir Mastermind →</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1654,7 +1777,7 @@
 
       <div class="programs-grid">
         <!-- OPCIÓN VIP LA FIRMA (1:1) -->
-        <div class="program-wrapper reveal">
+        <div id="card-vip" class="program-wrapper reveal">
           <div>
             <div class="program-header">
               <span class="program-badge">Privado · 1:1 · 3 Meses · Inicio a coordinar</span>
@@ -1679,12 +1802,12 @@
             <span class="price-note">Inicio según días y horarios disponibles · Cupos limitados</span>
             <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Agendar llamada VIP <span class="arrow">→</span></a>
             <br>
-            <a href="#consulta" class="price-call-link">Consultar por VIP LA FIRMA en el formulario</a>
+            <a href="#consulta" data-select-modality="VIP LA FIRMA" class="price-call-link">Consultar por VIP LA FIRMA en el formulario</a>
           </div>
         </div>
 
         <!-- OPCIÓN MASTERMIND LA FIRMA -->
-        <div class="program-wrapper card-inner-circle reveal reveal-delay-1">
+        <div id="card-mastermind" class="program-wrapper card-inner-circle reveal reveal-delay-1">
           <div>
             <div class="program-header">
               <span class="program-badge">Grupal · 3 Meses · Próximo grupo en febrero</span>
@@ -1709,7 +1832,7 @@
             <span class="price-note">Grupo actual en curso · Reservá tu lugar para febrero con precio especial</span>
             <a href="https://calendly.com/fela-socialmedia/30min?month=2026-12" target="_blank" rel="noopener" class="btn">Asegurar precio especial febrero <span class="arrow">→</span></a>
             <br>
-            <a href="#consulta" class="price-call-link">Consultar por MASTERMIND LA FIRMA en el formulario</a>
+            <a href="#consulta" data-select-modality="MASTERMIND LA FIRMA" class="price-call-link">Consultar por MASTERMIND LA FIRMA en el formulario</a>
           </div>
         </div>
       </div>
@@ -1933,6 +2056,16 @@
           el.classList.add("is-visible");
         });
       }
+
+      const selectEl = document.getElementById("modalidad");
+      document.querySelectorAll("[data-select-modality]").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          const val = trigger.getAttribute("data-select-modality");
+          if (selectEl && val) {
+            selectEl.value = val;
+          }
+        });
+      });
     });
   </script>
 </body>
